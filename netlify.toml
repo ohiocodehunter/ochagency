@@ -6,6 +6,10 @@
 [build.environment]
   SECRETS_SCAN_OMIT_KEYS = "PORT,CLIENT_URL"
 
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["express", "mongoose", "serverless-http", "cors", "dotenv", "jsonwebtoken", "bcryptjs"]
+
 [dev]
   command = "npm run dev:client"
   targetPort = 5173

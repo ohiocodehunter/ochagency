@@ -30,8 +30,10 @@ export function DataProvider({ children }) {
       setDbError('');
       return true;
     } catch (err) {
+      const message = err.details || err.message || 'API / MongoDB not connected';
+      console.warn('[Karan OCH] API unavailable, using fallback data:', message);
       setDbConnected(false);
-      setDbError(err.details || err.message || 'API / MongoDB not connected');
+      setDbError(message);
       return false;
     } finally {
       setLoading(false);

@@ -1,13 +1,13 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ShieldCheck, Database, AlertTriangle } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import { Toaster } from 'sonner';
 import { useSiteData } from '../context/DataContext';
 import { CursorGlow } from './MotionPrimitives';
 import { cn, inr } from '../lib/utils';
 
 export function Layout() {
-  const { settings, portfolioService, dbConnected, dbError, loading, refreshData } = useSiteData();
+  const { settings, portfolioService } = useSiteData();
   const location = useLocation();
 
   const devPrice = settings?.devMonthlyPrice ?? 499;
@@ -96,26 +96,6 @@ export function Layout() {
             </Link>
           </div>
         </div>
-
-        {!loading && !dbConnected && (
-          <div className="border-t border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-center text-xs text-amber-200">
-            <span className="inline-flex flex-wrap items-center justify-center gap-2">
-              <AlertTriangle className="h-3.5 w-3.5 text-amber-400" />
-              <span>
-                Preview mode (MongoDB not connected yet: {dbError}). Add{' '}
-                <code className="rounded bg-black/40 px-1">MONGODB_URI</code> in{' '}
-                <code className="rounded bg-black/40 px-1">.env</code> or Netlify env vars.
-              </span>
-              <button
-                type="button"
-                onClick={() => refreshData()}
-                className="cursor-pointer rounded bg-amber-400/20 px-2 py-0.5 font-bold text-amber-100 underline hover:bg-amber-400/30"
-              >
-                Retry
-              </button>
-            </span>
-          </div>
-        )}
       </nav>
 
       <div className="relative z-10">
@@ -158,10 +138,7 @@ export function Layout() {
                 GitHub
               </a>
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs">
-              <Database className={cn('h-3.5 w-3.5', dbConnected ? 'text-[var(--green)]' : 'text-amber-400')} />
-              {dbConnected ? 'MongoDB live' : 'Preview data'} · Built in public.
-            </span>
+            <span>Built in public. No hype, no guarantees.</span>
           </div>
         </footer>
       )}
