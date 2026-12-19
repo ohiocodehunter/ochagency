@@ -35,6 +35,7 @@ export function AdminPage() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loggingIn, setLoggingIn] = useState(false);
+  const [loginError, setLoginError] = useState('');
 
   const [overview, setOverview] = useState(null);
   const [loadingOverview, setLoadingOverview] = useState(false);
@@ -72,6 +73,7 @@ export function AdminPage() {
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoggingIn(true);
+    setLoginError('');
     try {
       const res = await apiRequest('/api/auth/login', {
         method: 'POST',
@@ -81,7 +83,9 @@ export function AdminPage() {
       setPassword('');
       toast.success('Signed in to Admin Panel');
     } catch (err) {
-      toast.error(err.message || 'Login failed');
+      const msg = err.message || 'Login failed';
+      setLoginError(msg);
+      toast.error(msg);
     } finally {
       setLoggingIn(false);
     }
@@ -176,6 +180,15 @@ export function AdminPage() {
             >
               {loggingIn ? 'Signing in...' : 'Sign in to Admin →'}
             </button>
+
+            {loginError && (
+              <div
+                role="alert"
+                className="rounded-[10px] border border-[rgba(255,70,94,0.45)] bg-[var(--red-soft)] p-3.5 text-sm text-[#ffc2ca]"
+              >
+                {loginError}
+              </div>
+            )}
           </form>
         </motion.div>
       </main>

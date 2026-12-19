@@ -14,8 +14,14 @@ import {
   getJwtSecret,
   requireAdmin,
 } from './middleware/auth.js';
+import {
+  checkLoginRateLimit,
+  recordFailedLogin,
+  clearLoginRateLimit,
+} from './middleware/rateLimit.js';
 
 const app = express();
+app.set('trust proxy', 1);
 
 app.use(
   cors({
@@ -54,9 +60,18 @@ app.get('/api/ping', (_req, res) => {
   res.json({ ok: true, service: 'karan-och-api' });
 });
 
-// Auth routes (verify admin credentials without needing DB first)
+// Auth routes (verify admin credentials with brute-force rate limiting)
 app.post('/api/auth/login', async (req, res) => {
   try {
+    const limit = await checkLoginRateLimit(req);
+    if (!limit.allowed) {
+      res.set('Retry-After', String(limit.retryAfterSeconds));
+      return res.status(429).json({
+        error: limit.message,
+        retryAfterSeconds: limit.retryAfterSeconds,
+      });
+    }
+
     const { email = '', password = '' } = req.body || {};
     const admin = getAdminCredentials();
 
@@ -64,8 +79,20 @@ app.post('/api/auth/login', async (req, res) => {
       String(email).trim().toLowerCase() !== admin.email.toLowerCase() ||
       String(password) !== admin.password
     ) {
-      return res.status(401).json({ error: 'Invalid admin email or password.' });
+      const state = await recordFailedLogin(req);
+      if (state.blocked) {
+        res.set('Retry-After', String(state.retryAfterSeconds));
+        return res.status(429).json({
+          error: 'Too many failed login attempts. Try again in 15 minutes.',
+          retryAfterSeconds: state.retryAfterSeconds,
+        });
+      }
+      return res.status(401).json({
+        error: `Invalid admin email or password. ${state.remaining} attempt${state.remaining === 1 ? '' : 's'} left.`,
+      });
     }
+
+    await clearLoginRateLimit(req);
 
     const token = jwt.sign(
       { email: admin.email, role: 'admin' },
