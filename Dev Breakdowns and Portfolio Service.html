@@ -1,0 +1,1631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>Karan OCH — Dev Breakdowns &amp; Portfolio Service</title>
+<meta name="description" content="Dev Breakdowns: weekly research into student developers who landed internships — ₹499/month founding waitlist. Portfolio Service: custom portfolio websites for students and creators from ₹7,999. By Karan OCH, building in public."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0a090b;--bg2:#100e13;--panel:#141118;--panel2:#1a151f;--paper:#f4efe8;
+--line:rgba(244,239,232,.12);--line2:rgba(244,239,232,.24);
+--text:#f4efe8;--muted:#b3aab4;--dim:#837a88;
+--red:#e8263d;--red2:#ff465e;--red-deep:#7f1220;--red-soft:rgba(232,38,61,.13);
+--amber:#ffb224;--green:#2fd48c;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;
+--serif:"Newsreader",Georgia,serif;
+--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Manrope",system-ui,-apple-system,sans-serif;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--red);color:#fff}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px;border-radius:4px}
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#cursorGlow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(232,38,61,.09),transparent 65%);transform:translate(-50%,-50%);left:-999px;top:-999px}
+.view{display:none;position:relative;z-index:1}
+.view.active{display:block}
+.view:focus{outline:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.mono{font-family:var(--mono)}
+.serif-i{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.01em}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red2);margin:0}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.025em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--red);color:#fff;border:1px solid var(--red);border-radius:999px;padding:14px 26px;font-weight:800;font-size:1rem;text-decoration:none;min-height:54px;text-align:center;transition:background .15s,transform .15s}
+.btn:hover{background:var(--red2);transform:translateY(-1px)}
+.btn-ghost{background:transparent;border-color:var(--line2);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.btn-paper{background:var(--paper);border-color:var(--paper);color:#141017}
+.btn-paper:hover{background:#fff}
+.chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line2);border-radius:999px;padding:7px 13px;color:var(--muted)}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+/* glitch — headings only, subtle */
+.glitch{position:relative;display:inline-block;color:var(--red2)}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.glitch::before{color:#5ee7ff;animation:gl1 3.4s steps(1) infinite;opacity:0}
+.glitch::after{color:var(--red);animation:gl2 3.4s steps(1) infinite;opacity:0}
+@keyframes gl1{0%,91%,100%{opacity:0;transform:none}92%{opacity:.75;transform:translate(-3px,1px);clip-path:inset(12% 0 55% 0)}94%{opacity:.75;transform:translate(3px,-1px);clip-path:inset(58% 0 8% 0)}96%{opacity:0}}
+@keyframes gl2{0%,91%,100%{opacity:0;transform:none}93%{opacity:.8;transform:translate(3px,0);clip-path:inset(40% 0 32% 0)}95%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(4% 0 78% 0)}97%{opacity:0}}
+/* nav */
+nav.top{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px);background:rgba(10,9,11,.86);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1240px;margin:0 auto;padding:8px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--disp);font-weight:800;letter-spacing:-.02em;font-size:1.08rem;min-height:44px;flex:none}
+.brand-mark{width:36px;height:36px;border-radius:4px;background:var(--red);display:grid;place-items:center;font-family:var(--mono);font-size:.8rem;font-weight:700;color:#fff;transform:rotate(-4deg);flex:none}
+.brand small{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:700;font-size:.92rem;padding:10px 15px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;border:1px solid transparent}
+.nav-links a:hover{color:#fff}
+.nav-links a[aria-current="page"]{color:#fff;background:var(--red-soft);border-color:rgba(255,70,94,.45)}
+.nav-price{font-family:var(--mono);font-size:.72rem;color:var(--dim);letter-spacing:.06em;white-space:nowrap}
+@media(max-width:900px){.nav-price{display:none}}
+@media(max-width:640px){.brand .txt{display:none}.nav-in{padding:8px 12px;gap:6px}.nav-links{flex:1;justify-content:space-between}.nav-links a{padding:9px 8px;font-size:.79rem;white-space:nowrap}}
+/* ticker */
+.ticker{border-bottom:1px solid var(--line);background:var(--red);color:#fff;overflow:hidden;padding:9px 0}
+.ticker-track{display:flex;width:max-content;animation:tick 26s linear infinite}
+.ticker-track span{font-family:var(--mono);font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:0 26px;white-space:nowrap}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ticker.dark{background:var(--bg2);color:var(--muted);border-block:1px solid var(--line)}
+.ticker.dark b{color:var(--red2)}
+/* sections */
+section{padding:92px 0;position:relative}
+.sec-head{display:grid;grid-template-columns:190px 1fr;gap:34px;margin-bottom:48px;align-items:start}
+.sec-num{font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.18em;color:var(--dim);border-top:2px solid var(--red);padding-top:14px;text-transform:uppercase}
+.sec-num b{display:block;font-family:var(--disp);font-size:2.6rem;color:var(--text);letter-spacing:-.04em;line-height:1;margin-bottom:6px}
+h2.title{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.02;font-weight:800;margin:0 0 16px;max-width:17em}
+.sec-lede{color:var(--muted);font-size:1.08rem;max-width:38em;margin:0}
+.sec-lede strong{color:var(--text)}
+@media(max-width:760px){section{padding:62px 0}.sec-head{grid-template-columns:1fr;gap:16px;margin-bottom:34px}.sec-num b{display:inline;font-size:1.5rem;margin-right:10px}}
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}
+.ticker-track,.chip .dot{animation:none}.glitch::before,.glitch::after{display:none}
+.btn{transition:none}#cursorGlow{display:none}
+}
+/* sticky mobile CTA */
+.sticky-cta{display:none}
+@media(max-width:760px){
+.sticky-cta{display:flex;gap:10px;align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(10,9,11,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line2)}
+.sticky-cta .price{flex:none;line-height:1.15}
+.sticky-cta .price b{font-family:var(--disp);font-size:1.15rem;display:block}
+.sticky-cta .price span{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sticky-cta .btn{flex:1;min-height:52px;padding:12px 16px}
+.view{padding-bottom:86px}
+}
+/* footer + cross */
+.cross-wrap{max-width:1240px;margin:0 auto;padding:0 22px 92px}
+.cross{border:1px solid rgba(255,70,94,.4);border-radius:8px;padding:40px;background:linear-gradient(120deg,#221118,var(--panel) 62%);display:flex;gap:30px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:relative;overflow:hidden}
+.cross::after{content:"↗";position:absolute;right:18px;top:-28px;font-family:var(--disp);font-size:9rem;font-weight:800;color:rgba(255,70,94,.1);pointer-events:none}
+.cross h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin:10px 0;font-weight:800;line-height:1.05;max-width:16em;position:relative;z-index:1}
+.cross p{color:var(--muted);margin:0;max-width:36em;position:relative;z-index:1}
+.cross .btn{flex:none;position:relative;z-index:1}
+@media(max-width:640px){.cross{padding:28px 24px}.cross .btn{width:100%}}
+footer.site{border-top:1px solid var(--line);padding:40px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--dim);font-size:.92rem;position:relative;z-index:1}
+.foot-in{max-width:1240px;margin:0 auto;padding:0 22px;display:flex;justify-content:space-between;gap:14px 30px;flex-wrap:wrap;align-items:center}
+.foot-links{display:flex;gap:6px 20px;flex-wrap:wrap}
+footer.site a{color:var(--muted);font-weight:700;text-decoration:none;padding:10px 2px;display:inline-flex;align-items:center;min-height:44px}
+footer.site a:hover{color:#fff}
+.back-row{max-width:1240px;margin:0 auto;padding:26px 22px 0}
+.back-link{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-weight:800;text-decoration:none;min-height:44px;font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.back-link:hover{color:#fff}
+</style>
+<style>
+/* ============ HOME ============ */
+#view-home .hero{padding:64px 0 0;position:relative;overflow:hidden}
+#view-home .hero::before{content:"OCH";position:absolute;right:-2%;top:-4%;font-family:var(--disp);font-weight:800;font-size:clamp(10rem,26vw,24rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(244,239,232,.07);pointer-events:none}
+#view-home h1{font-size:clamp(3rem,8.4vw,6.6rem);line-height:.97;font-weight:800;margin:24px 0 22px;max-width:11em;position:relative}
+#view-home h1 .serif-i{color:var(--red2);font-size:1.04em}
+#view-home .hero-sub{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:52px;position:relative}
+#view-home .lede{font-size:1.16rem;color:var(--muted);margin:0;max-width:34em}
+#view-home .lede strong{color:var(--text)}
+#view-home .hero-meta{font-family:var(--mono);font-size:.78rem;line-height:2;color:var(--dim);letter-spacing:.04em}
+#view-home .hero-meta b{color:var(--text)}
+@media(max-width:860px){#view-home .hero-sub{grid-template-columns:1fr;gap:20px}}
+/* split choice */
+.split-choice{display:flex;gap:14px;align-items:stretch}
+.choice{flex:1;border:1px solid var(--line2);border-radius:10px;padding:34px 32px 30px;position:relative;overflow:hidden;display:flex;flex-direction:column;transition:flex .55s cubic-bezier(.2,.8,.2,1),border-color .3s;min-height:520px;text-decoration:none}
+.choice:hover,.choice:focus-visible{flex:1.45;border-color:rgba(255,70,94,.6)}
+.choice.a{background:linear-gradient(165deg,#231019,#120d12 68%)}
+.choice.b{background:linear-gradient(165deg,#17131d,#0e0c12 68%)}
+.choice .idx{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.2em;color:var(--red2);text-transform:uppercase}
+.choice h2{font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.02;font-weight:800;margin:16px 0 14px;max-width:9em}
+.choice h2 .serif-i{color:var(--red2)}
+.choice p{color:var(--muted);margin:0 0 22px;max-width:30em;font-size:1rem}
+.choice .mini{margin-top:auto;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.38);padding:18px;font-family:var(--mono);font-size:.8rem;line-height:1.9;color:var(--muted);white-space:nowrap;overflow:hidden}
+.choice .mini b{color:var(--text)}
+.choice .mini .r{color:var(--red2)}
+.choice .mini .g{color:var(--green)}
+.choice .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px;flex-wrap:wrap}
+.choice .price b{font-family:var(--disp);font-size:2rem;letter-spacing:-.03em}
+.choice .price span{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.choice .go{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:800;border-radius:999px;padding:13px 22px;min-height:50px;transition:background .15s}
+.choice:hover .go{background:var(--red2)}
+@media(max-width:640px){.choice .mini{white-space:normal;font-size:.74rem;line-height:1.8}}
+@media(max-width:860px){.split-choice{flex-direction:column}.choice{min-height:0}.choice:hover{flex:1}}
+/* proof strip */
+.proof-strip{display:grid;grid-template-columns:repeat(5,1fr);border-block:1px solid var(--line);margin-top:64px}
+.proof-cell{padding:28px 22px;border-left:1px solid var(--line)}
+.proof-cell:first-child{border-left:0}
+.proof-cell .n{font-family:var(--disp);font-size:2.5rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.proof-cell .n em{font-style:normal;color:var(--red2)}
+.proof-cell .l{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:10px;line-height:1.7}
+@media(max-width:900px){.proof-strip{grid-template-columns:repeat(2,1fr)}.proof-cell{border-top:1px solid var(--line)}.proof-cell:nth-child(odd){border-left:0}.proof-cell:last-child{grid-column:span 2}}
+/* quiz */
+.quiz-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+@media(max-width:900px){.quiz-grid{grid-template-columns:1fr;gap:32px}}
+.quiz-box{border:1px solid var(--line2);border-radius:10px;background:var(--panel);padding:32px;position:relative}
+.quiz-progress{display:flex;gap:6px;margin-bottom:26px}
+.quiz-progress i{height:4px;flex:1;background:rgba(255,255,255,.12);border-radius:99px;display:block}
+.quiz-progress i.on{background:var(--red)}
+.quiz-q{font-family:var(--disp);font-size:1.55rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px}
+.quiz-hint{color:var(--muted);font-size:.94rem;margin:0 0 22px}
+.quiz-opts{display:grid;gap:11px}
+.quiz-opt{text-align:left;background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:8px;color:var(--text);padding:17px 19px;font-weight:700;font-size:1rem;min-height:58px;display:flex;justify-content:space-between;gap:14px;align-items:center;transition:border-color .15s,background .15s}
+.quiz-opt:hover{border-color:rgba(255,70,94,.6);background:var(--red-soft)}
+.quiz-opt span.arr{color:var(--red2);font-family:var(--mono)}
+.quiz-result h3{font-size:2rem;font-weight:800;margin:0 0 12px;line-height:1.05}
+.quiz-result p{color:var(--muted);margin:0 0 24px}
+.quiz-result .row{display:flex;gap:12px;flex-wrap:wrap}
+.quiz-restart{background:none;border:0;color:var(--dim);font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;padding:12px 4px;min-height:44px;text-decoration:underline}
+@media(max-width:560px){.quiz-box{padding:24px 20px}.quiz-result .row .btn{flex:1 1 100%}}
+/* manifesto */
+.manifesto{background:var(--paper);color:#17121a}
+.manifesto .sec-num{color:#8a7f8c;border-top-color:var(--red)}
+.manifesto .sec-num b{color:#17121a}
+.manifesto .big{font-family:var(--disp);font-size:clamp(1.9rem,4.6vw,3.4rem);font-weight:700;line-height:1.16;letter-spacing:-.025em;margin:0;max-width:22em}
+.manifesto .big .serif-i{color:var(--red)}
+.manifesto .big u{text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:6px}
+.manifesto-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid rgba(23,18,26,.18)}
+.manifesto-cols>div{padding:26px 26px 4px 0;border-left:1px solid rgba(23,18,26,.18);padding-left:26px}
+.manifesto-cols>div:first-child{border-left:0;padding-left:0}
+.manifesto-cols h3{margin:0 0 9px;font-size:1.12rem}
+.manifesto-cols p{margin:0;color:#554a58;font-size:.97rem}
+.manifesto-cols .mono{color:var(--red);font-size:.72rem;font-weight:700;letter-spacing:.16em}
+@media(max-width:820px){.manifesto-cols{grid-template-columns:1fr}.manifesto-cols>div{border-left:0;padding-left:0;border-top:1px solid rgba(23,18,26,.14)}}
+/* compound flow */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.flow-step{padding:28px 22px 32px;background:var(--panel);border-left:1px solid var(--line);position:relative}
+.flow-step:first-child{border-left:0}
+.flow-step .n{font-family:var(--mono);color:var(--red2);font-weight:700;font-size:.78rem;letter-spacing:.14em}
+.flow-step h3{margin:14px 0 8px;font-size:1.14rem;line-height:1.2}
+.flow-step p{margin:0;color:var(--muted);font-size:.9rem}
+.flow-step .arr{position:absolute;right:14px;top:24px;color:var(--dim);font-family:var(--mono)}
+@media(max-width:980px){.flow{grid-template-columns:1fr}.flow-step{border-left:0;border-top:1px solid var(--line)}.flow-step:first-child{border-top:0}.flow-step .arr{transform:rotate(90deg)}}
+/* issue feature */
+.issue-feature{display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:center}
+.issue-copy{padding-right:56px}
+.issue-copy h2{font-size:clamp(2.1rem,4.8vw,3.5rem);line-height:1.02;font-weight:800;margin:16px 0}
+.issue-copy p{color:var(--muted);font-size:1.06rem;margin:0 0 26px;max-width:32em}
+.dossier{border:1px solid var(--line2);border-radius:10px;background:var(--panel);overflow:hidden;transform:rotate(1.4deg);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.dossier-head{display:flex;justify-content:space-between;gap:12px;padding:15px 20px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap}
+.dossier-head b{color:var(--red2)}
+.dossier-body{padding:26px}
+.dossier-body h3{margin:0 0 6px;font-size:1.5rem;line-height:1.15}
+.dossier-body>p{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.stat-row>div{padding:18px 14px;border-left:1px solid var(--line)}
+.stat-row>div:first-child{border-left:0;padding-left:0}
+.stat-row b{font-family:var(--disp);font-size:1.7rem;letter-spacing:-.03em;display:block;line-height:1}
+.stat-row span{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-top:7px;line-height:1.6}
+@media(max-width:900px){.issue-feature{grid-template-columns:1fr;gap:36px}.issue-copy{padding-right:0}.dossier{transform:none}}
+@media(max-width:520px){.stat-row{grid-template-columns:repeat(2,1fr)}.stat-row>div{border-top:1px solid var(--line);padding-left:14px}}
+#view-home .final{text-align:left;padding:100px 0;background:radial-gradient(760px 420px at 85% 115%,rgba(232,38,61,.32),transparent 65%),var(--bg2);border-top:1px solid var(--line)}
+#view-home .final h2{font-size:clamp(2.6rem,7vw,5.2rem);line-height:.98;font-weight:800;margin:18px 0 20px;max-width:12em}
+#view-home .final p{color:var(--muted);font-size:1.1rem;max-width:34em;margin:0 0 34px}
+#view-home .final .row{display:flex;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div id="cursorGlow" aria-hidden="true"></div>
+
+<nav class="top" aria-label="Main">
+  <div class="nav-in">
+    <a class="brand" href="#home" aria-label="Karan OCH — home">
+      <span class="brand-mark">&lt;/&gt;</span>
+      <span class="txt">Karan OCH<small>Build · Learn · Ship</small></span>
+    </a>
+    <span class="nav-price">BREAKDOWNS ₹499/MO&nbsp;&nbsp;·&nbsp;&nbsp;PORTFOLIO FROM ₹7,999</span>
+    <div class="nav-links">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#dev-breakdowns" data-nav="dev-breakdowns">Dev Breakdowns</a>
+      <a href="#portfolio-service" data-nav="portfolio-service">Portfolio Service</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HOME ================= -->
+<main class="view" id="view-home" tabindex="-1" aria-label="Home">
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" data-ticker="Issue #001 is out — read the teardown|Founding waitlist open · ₹499/month|Portfolio builds from ₹7,999|No guru. No guarantees. Just patterns.|Built in public by Karan OCH"></div></div>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="chip"><span class="dot"></span> Karan OCH · 3rd-year CS · building in public</span>
+      <h1>Invisible is <span class="serif-i">expensive.</span><br>Get noticed. <span class="glitch" data-text="Get hired.">Get hired.</span></h1>
+      <div class="hero-sub">
+        <p class="lede">I'm Karan — a full-stack MERN developer with <strong>no internship yet</strong>, studying the students who landed one and building the pages that get students noticed. Two offers. One goal: <strong>your work, seen by the right people.</strong></p>
+        <div class="hero-meta">CURRENTLY<br><b>→</b> Publishing Dev Breakdowns #001<br><b>→</b> Booking portfolio builds<br><b>→</b> Applying the patterns myself</div>
+      </div>
+
+      <div class="split-choice">
+        <a class="choice a" href="#dev-breakdowns" aria-label="Open Dev Breakdowns">
+          <span class="idx">Door 01 — Learn the pattern</span>
+          <h2>Learn how they <span class="serif-i">landed it.</span></h2>
+          <p>Every week I dissect one student developer who got the internship — their posts, portfolio, outreach and timeline, with sources — and hand you the copy-this version.</p>
+          <div class="mini"><span class="r">BREAKDOWN #001</span> · NINAD NAIK<br>100+ cold messages → <b>founder call</b><br>3 days silence → <b>built proof overnight</b><br>1 line sent → <span class="g">internship landed ✓</span></div>
+          <div class="foot">
+            <div class="price"><b>₹499</b><span>/ month founding · waitlist free</span></div>
+            <span class="go">Open Dev Breakdowns →</span>
+          </div>
+        </a>
+        <a class="choice b" href="#portfolio-service" aria-label="Open Portfolio Service">
+          <span class="idx">Door 02 — Get the page built</span>
+          <h2>Get a portfolio that gets you <span class="serif-i">noticed.</span></h2>
+          <p>A custom, mobile-first portfolio website for students and creators — your projects, story and links on one link that makes you look hireable everywhere you paste it.</p>
+          <div class="mini"><span class="r">YOURNAME.DEV</span> · LIVE PREVIEW<br>Projects <b>▸</b> About <b>▸</b> Resume <b>▸</b> Contact<br>Recruiter scan time: <b>30 seconds</b><br>Status: <span class="g">ready to share ✓</span></div>
+          <div class="foot">
+            <div class="price"><b>₹7,999</b><span>starting / site · fixed quote first</span></div>
+            <span class="go">Open Portfolio Service →</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="proof-strip" aria-label="Proof, honestly stated">
+        <div class="proof-cell"><div class="n">4</div><div class="l">Live projects shipped — pulseFitX · KenOS · XORA · Cara</div></div>
+        <div class="proof-cell"><div class="n">#001</div><div class="l">Real breakdown published — Ninad Naik's internship win</div></div>
+        <div class="proof-cell"><div class="n">100<em>+</em></div><div class="l">Cold messages studied in Issue #001 alone</div></div>
+        <div class="proof-cell"><div class="n">0</div><div class="l">Fake testimonials, member counts or guarantees</div></div>
+        <div class="proof-cell"><div class="n">1<em>st</em></div><div class="l">Internship still being chased — in public, with you</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="h-quiz">
+    <div class="wrap quiz-grid">
+      <div class="reveal">
+        <p class="eyebrow">60-second routing</p>
+        <h2 class="title" style="margin-top:14px">Which one<br>are <span class="serif-i" style="color:var(--red2)">you?</span></h2>
+        <p class="sec-lede">Most students don't need both on day one. Answer three honest questions and I'll point you at the door that fixes your actual bottleneck first.</p>
+      </div>
+      <div class="quiz-box reveal" id="quizBox" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="manifesto">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="sec-num"><b>01</b>The honest pitch</div>
+        <div>
+          <p class="big reveal">“I don't have an internship yet. So I study the students who <span class="serif-i">did</span> land one — and I build like my own offer depends on it. <u>Because it does.</u>”</p>
+          <div class="manifesto-cols">
+            <div><span class="mono">RESEARCH, NOT GURU</span><h3>Patterns with sources</h3><p>Every breakdown names the person, links the proof, and separates what worked from what was luck. You can check everything.</p></div>
+            <div><span class="mono">PROOF OF BUILDING</span><h3>Judge the work</h3><p>pulseFitX, KenOS, XORA, Cara and ohiocodehunter.com are live. That's the standard your portfolio gets built to.</p></div>
+            <div><span class="mono">NO GUARANTEES</span><h3>Straight talk only</h3><p>Nobody can promise you an internship or clients. What I sell is saved research time, templates, and a page worth sharing.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>02</b>How it compounds</div>
+        <div>
+          <h2 class="title">Learn it. Build it. <span class="serif-i" style="color:var(--red2)">Show it.</span> Send it.</h2>
+          <p class="sec-lede">The two offers are one loop. Breakdowns teach the moves; the portfolio is where the moves point.</p>
+        </div>
+      </div>
+      <div class="flow reveal">
+        <div class="flow-step"><span class="n">STEP 01</span><span class="arr">→</span><h3>Study a winner</h3><p>One real student, one real result, dissected weekly in Dev Breakdowns.</p></div>
+        <div class="flow-step"><span class="n">STEP 02</span><span class="arr">→</span><h3>Copy the pattern</h3><p>Hooks, outreach scripts and 7-day plans turn research into your next post.</p></div>
+        <div class="flow-step"><span class="n">STEP 03</span><span class="arr">→</span><h3>Build the proof</h3><p>Ship a project worth talking about — scoped like the breakdowns teach.</p></div>
+        <div class="flow-step"><span class="n">STEP 04</span><span class="arr">→</span><h3>House it on a link</h3><p>Your portfolio page makes the proof scannable in 30 seconds, anywhere.</p></div>
+        <div class="flow-step"><span class="n">STEP 05</span><span class="arr">↺</span><h3>Send it with intent</h3><p>Outreach that points to proof — not “just checking in.” Then repeat.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap issue-feature">
+      <div class="issue-copy reveal">
+        <p class="eyebrow">Latest issue · free to read here</p>
+        <h2>100 messages. 3 days of silence. <span class="serif-i" style="color:var(--red2)">One night of building.</span></h2>
+        <p>Ninad Naik sent 100+ personalised cold messages, got a founder call, then heard nothing for three days. Instead of “just checking in,” he built a small AI project overnight and sent one line of proof. He landed the internship at Fanisin. Issue #001 breaks down exactly why that worked — and your 7-day version of it.</p>
+        <a class="btn" href="#dev-breakdowns">Read the anatomy of #001 →</a>
+      </div>
+      <div class="dossier reveal" aria-label="Dev Breakdowns Issue 001 summary">
+        <div class="dossier-head"><span><b>Dev Breakdowns</b> · Issue #001</span><span>Source: his public LinkedIn post</span></div>
+        <div class="dossier-body">
+          <h3>“Proof beats follow-up.”</h3>
+          <p>The pattern: personalised volume earns the conversation. Silence is where most people send a nudge. Winners send evidence.</p>
+          <div class="stat-row">
+            <div><b>100+</b><span>Personalised cold messages</span></div>
+            <div><b>1</b><span>Founder call earned</span></div>
+            <div><b>3d</b><span>Of silence after</span></div>
+            <div><b>1</b><span>Night build → offer</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="final">
+    <div class="wrap">
+      <p class="eyebrow">Pick your door</p>
+      <h2>Your work is already good. <span class="serif-i" style="color:var(--red2)">Make it seen.</span></h2>
+      <p>Join the Dev Breakdowns founding waitlist for free, or build a two-minute brief for your portfolio site. Either way, you stop being invisible this week.</p>
+      <div class="row">
+        <a class="btn" href="#dev-breakdowns">Dev Breakdowns — ₹499/mo →</a>
+        <a class="btn btn-ghost" href="#portfolio-service">Portfolio Service — from ₹7,999 →</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<style>
+/* ============ DEV BREAKDOWNS ============ */
+#view-dev-breakdowns .hero{padding:52px 0 76px;position:relative;overflow:hidden}
+#view-dev-breakdowns .hero::before{content:"#001";position:absolute;right:-1%;bottom:-6%;font-family:var(--disp);font-weight:800;font-size:clamp(9rem,24vw,21rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,70,94,.13);pointer-events:none}
+#view-dev-breakdowns .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative}
+#view-dev-breakdowns h1{font-size:clamp(2.9rem,7vw,5.6rem);line-height:.98;font-weight:800;margin:22px 0 20px}
+#view-dev-breakdowns h1 .serif-i{color:var(--red2)}
+#view-dev-breakdowns .lede{font-size:1.14rem;color:var(--muted);max-width:33em;margin:0 0 28px}
+#view-dev-breakdowns .lede strong{color:var(--text)}
+#view-dev-breakdowns .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+#view-dev-breakdowns .hero-note{font-family:var(--mono);font-size:.76rem;color:var(--dim);letter-spacing:.04em;line-height:1.9}
+#view-dev-breakdowns .hero-note b{color:var(--green)}
+@media(max-width:960px){#view-dev-breakdowns .hero-grid{grid-template-columns:1fr;gap:44px}}
+/* anatomy tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:0;border-bottom:1px solid var(--line2)}
+.tab{background:transparent;border:1px solid transparent;border-bottom:0;color:var(--muted);border-radius:10px 10px 0 0;padding:14px 20px;font-weight:800;font-size:.95rem;min-height:52px;display:inline-flex;gap:9px;align-items:center}
+.tab .tn{font-family:var(--mono);font-size:.7rem;color:var(--red2);font-weight:700}
+.tab:hover{color:#fff}
+.tab.active{background:var(--panel);border-color:var(--line2);color:#fff;box-shadow:inset 0 3px 0 var(--red)}
+.tab-panel{display:none;border:1px solid var(--line2);border-top:0;border-radius:0 0 10px 10px;background:var(--panel);padding:40px}
+.tab-panel.active{display:block}
+@media(max-width:640px){.tab{padding:12px 13px;font-size:.85rem}.tab-panel{padding:26px 20px}}
+.timeline{position:relative;margin:0;padding:0;list-style:none}
+.timeline::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--red),rgba(232,38,61,.08))}
+.timeline li{position:relative;padding:0 0 30px 58px}
+.timeline li:last-child{padding-bottom:4px}
+.timeline .dot{position:absolute;left:4px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--red);display:grid;place-items:center;font-family:var(--mono);font-size:.62rem;font-weight:700;color:var(--red2)}
+.timeline .when{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red2)}
+.timeline h3{margin:5px 0 6px;font-size:1.28rem}
+.timeline p{margin:0;color:var(--muted);max-width:42em}
+.timeline p strong{color:var(--text)}
+.anatomy-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:start}
+@media(max-width:900px){.anatomy-grid{grid-template-columns:1fr;gap:30px}}
+.side-card{border:1px solid var(--line);border-radius:10px;padding:24px;background:rgba(0,0,0,.3);position:sticky;top:96px}
+.side-card h3{margin:0 0 14px;font-size:1.05rem}
+.side-card ul{list-style:none;margin:0;padding:0;display:grid;gap:11px;color:var(--muted);font-size:.93rem}
+.side-card ul li{display:flex;gap:10px}
+.side-card .tick{color:var(--green);font-weight:900;flex:none}
+@media(max-width:900px){.side-card{position:static}}
+.formula{display:grid;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.formula-row{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:22px 24px;background:rgba(0,0,0,.25);border-top:1px solid var(--line);align-items:start}
+.formula-row:first-child{border-top:0}
+.formula-row .fn{font-family:var(--disp);font-size:1.9rem;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--red2);line-height:1}
+.formula-row h3{margin:0 0 5px;font-size:1.12rem}
+.formula-row p{margin:0;color:var(--muted);font-size:.95rem;max-width:40em}
+.caveat{margin-top:22px;border:1px dashed rgba(255,178,36,.5);background:rgba(255,178,36,.06);border-radius:10px;padding:20px 22px;color:var(--muted);font-size:.96rem}
+.caveat strong{color:var(--amber)}
+/* 7-day plan */
+.plan-head{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.plan-head p{color:var(--muted);margin:0;max-width:36em}
+.plan-progress{font-family:var(--mono);font-size:.78rem;color:var(--muted);letter-spacing:.06em;white-space:nowrap}
+.plan-progress b{color:var(--green);font-size:1rem}
+.plan-bar{height:6px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-bottom:24px}
+.plan-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--green));border-radius:99px;transition:width .4s ease}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:820px){.days{grid-template-columns:1fr}}
+.day{text-align:left;display:flex;gap:15px;align-items:flex-start;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:10px;padding:17px 18px;color:var(--text);width:100%;transition:border-color .15s}
+.day:hover{border-color:rgba(255,70,94,.5)}
+.day .dn{flex:none;font-family:var(--mono);font-weight:700;font-size:.72rem;letter-spacing:.08em;background:var(--red);color:#fff;border-radius:6px;padding:6px 9px;margin-top:1px}
+.day b{display:block;font-family:var(--disp);font-size:1.02rem;letter-spacing:-.01em}
+.day span{color:var(--muted);font-size:.9rem;display:block;margin-top:3px}
+.day .state{margin-left:auto;flex:none;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;padding-top:4px}
+.day.done{border-color:rgba(47,212,140,.55)}
+.day.done .dn{background:var(--green);color:#06251a}
+.day.done .state{color:var(--green)}
+.day.done b{text-decoration:line-through;text-decoration-color:rgba(47,212,140,.6)}
+/* locked templates */
+.locked-wrap{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.locked-blur{filter:blur(7px);opacity:.55;padding:28px;font-family:var(--mono);font-size:.86rem;line-height:2.1;color:var(--muted);user-select:none;pointer-events:none;background:rgba(0,0,0,.35)}
+.locked-blur b{color:var(--text)}
+.locked-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(480px 260px at 50% 50%,rgba(10,9,11,.55),rgba(10,9,11,.88))}
+.locked-overlay .lock{width:56px;height:56px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:1.4rem;margin-bottom:16px}
+.locked-overlay h3{margin:0 0 8px;font-size:1.5rem}
+.locked-overlay p{color:var(--muted);margin:0 0 22px;max-width:30em}
+.template-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.template-list>div{border:1px solid var(--line);border-radius:10px;padding:18px;background:rgba(0,0,0,.25)}
+.template-list b{font-family:var(--disp);display:block;margin-bottom:5px}
+.template-list span{color:var(--muted);font-size:.88rem}
+.template-list .mono{color:var(--amber);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:9px}
+@media(max-width:820px){.template-list{grid-template-columns:1fr}}
+/* library */
+.lib-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.lib-filter{background:transparent;border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:11px 19px;font-weight:800;font-size:.9rem;min-height:46px}
+.lib-filter:hover{color:#fff}
+.lib-filter.active{background:var(--red);border-color:var(--red);color:#fff}
+.lib-list{border-top:1px solid var(--line)}
+.lib-row{display:grid;grid-template-columns:86px 1fr auto;gap:22px;align-items:center;padding:24px 6px;border-bottom:1px solid var(--line);transition:background .15s,padding-left .15s}
+.lib-row:hover{background:rgba(255,255,255,.025);padding-left:16px}
+.lib-row .no{font-family:var(--mono);color:var(--dim);font-size:.82rem;font-weight:700}
+.lib-row .cat{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red2)}
+.lib-row h3{margin:4px 0 5px;font-size:1.3rem;line-height:1.15}
+.lib-row p{margin:0;color:var(--muted);font-size:.94rem;max-width:44em}
+.lib-row .meta{text-align:right;font-family:var(--mono);font-size:.74rem;color:var(--dim);line-height:1.9;white-space:nowrap}
+.lib-row .meta .lock{color:var(--amber)}
+@media(max-width:760px){.lib-row{grid-template-columns:1fr;gap:8px}.lib-row .meta{text-align:left}}
+/* value stack + pricing */
+.price-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:start}
+@media(max-width:940px){.price-grid{grid-template-columns:1fr;gap:36px}}
+.stack{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stack-row{display:flex;justify-content:space-between;gap:20px;padding:20px 24px;background:var(--panel);border-top:1px solid var(--line);align-items:center}
+.stack-row:first-child{border-top:0}
+.stack-row b{font-family:var(--disp);font-size:1.05rem;display:block}
+.stack-row span{color:var(--muted);font-size:.9rem}
+.stack-row .freq{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.1em;color:var(--red2);text-transform:uppercase;white-space:nowrap;text-align:right}
+.stack-total{display:flex;justify-content:space-between;gap:20px;padding:24px;background:linear-gradient(120deg,#2a0f18,#17101c);align-items:center;flex-wrap:wrap}
+.stack-total .amt{font-family:var(--disp);font-size:2.6rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.stack-total .amt small{font-size:1rem;color:var(--muted);letter-spacing:0}
+.stack-total p{margin:6px 0 0;color:var(--muted);font-size:.92rem}
+.price-math{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.price-math>div{border:1px solid var(--line);border-radius:10px;padding:18px;text-align:center;background:rgba(255,255,255,.02)}
+.price-math b{font-family:var(--disp);font-size:1.5rem;display:block;letter-spacing:-.02em}
+.price-math span{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-top:6px;line-height:1.6}
+/* join card / forms */
+.join-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid rgba(255,70,94,.45);border-radius:12px;padding:32px;position:sticky;top:96px}
+@media(max-width:940px){.join-card{position:static}}
+.join-card h3{margin:0 0 6px;font-size:1.6rem}
+.join-card>p{margin:0 0 22px;color:var(--muted);font-size:.96rem}
+.field{margin-bottom:14px}
+.field label{display:block;font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;background:#0b0a0f;border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:13px 15px;min-height:52px;font-size:1rem;outline:none;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red2);box-shadow:0 0 0 3px rgba(232,38,61,.22)}
+.field input::placeholder,.field textarea::placeholder{color:#5c5563}
+.join-card .btn{width:100%}
+.form-note{font-size:.84rem;color:var(--dim);margin:14px 0 0;text-align:center;line-height:1.6}
+.form-note a{color:#ff8b99;font-weight:700}
+.form-msg{display:none;margin-top:16px;border-radius:10px;padding:16px;font-size:.93rem;line-height:1.55}
+.form-msg.show{display:block}
+.form-msg.ok{background:rgba(47,212,140,.09);border:1px solid rgba(47,212,140,.4);color:#c2f5de}
+.form-msg.err{background:var(--red-soft);border:1px solid rgba(255,70,94,.45);color:#ffc2ca}
+.form-msg code{display:block;background:rgba(0,0,0,.4);border-radius:8px;padding:11px 13px;margin:11px 0;font-family:var(--mono);font-size:.82rem;white-space:pre-wrap;word-break:break-word;color:#fff}
+.form-msg .row{display:flex;gap:10px;flex-wrap:wrap}
+.form-msg .btn{width:auto;flex:1;padding:11px 16px;min-height:48px;font-size:.92rem}
+/* for / not for */
+.for-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.for-grid{grid-template-columns:1fr}}
+.for-card{border-radius:10px;padding:34px;border:1px solid var(--line)}
+.for-card.yes{background:linear-gradient(165deg,#12241b,#0e1210 70%);border-color:rgba(47,212,140,.35)}
+.for-card.no{background:linear-gradient(165deg,#241016,#120d10 70%);border-color:rgba(255,70,94,.3)}
+.for-card h3{margin:0 0 20px;font-size:1.5rem}
+.for-card ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;color:var(--muted)}
+.for-card li{display:flex;gap:12px;align-items:flex-start}
+.for-card .mark{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:900;margin-top:1px}
+.for-card.yes .mark{background:rgba(47,212,140,.16);color:var(--green)}
+.for-card.no .mark{background:var(--red-soft);color:var(--red2)}
+.for-card li strong{color:var(--text)}
+/* founder */
+.founder{display:grid;grid-template-columns:280px 1fr;gap:52px;align-items:start}
+@media(max-width:860px){.founder{grid-template-columns:1fr;gap:30px}}
+.founder-card{border:1px solid var(--line2);border-radius:10px;background:var(--panel);padding:26px;transform:rotate(-2deg);position:sticky;top:96px}
+@media(max-width:860px){.founder-card{position:static;max-width:340px}}
+.founder-card .avatar{height:170px;border-radius:8px;background:linear-gradient(145deg,var(--red2),#4a0812 75%);display:grid;place-items:center;font-family:var(--mono);font-size:2.6rem;font-weight:700;margin-bottom:18px}
+.founder-card b{font-family:var(--disp);font-size:1.25rem;display:block}
+.founder-card span{color:var(--muted);font-size:.9rem;display:block;margin-top:3px}
+.founder-card .mono{color:var(--red2);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;margin-top:14px}
+.founder h2{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.03;font-weight:800;margin:14px 0 18px}
+.founder p{color:var(--muted);font-size:1.05rem;max-width:38em;margin:0 0 16px}
+.founder p strong{color:var(--text)}
+.founder blockquote{margin:26px 0;padding:26px 28px;border-left:4px solid var(--red);background:rgba(232,38,61,.07);font-family:var(--serif);font-style:italic;font-size:1.35rem;line-height:1.45;color:var(--text);max-width:30em}
+.proof-list{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.proof-list li{font-size:.88rem;font-weight:700;border:1px solid var(--line2);border-radius:999px;padding:8px 15px;color:var(--muted)}
+.proof-list b{color:var(--text)}
+.objection{border:1px solid var(--line);border-radius:10px;padding:24px;background:rgba(255,255,255,.02);max-width:44em}
+.objection .q{font-family:var(--disp);font-weight:800;font-size:1.12rem;margin:0 0 8px}
+.objection .a{margin:0;color:var(--muted)}
+/* faq */
+.faq-list{max-width:860px;display:grid;gap:11px}
+.faq{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.faq>button{width:100%;background:none;border:0;color:var(--text);text-align:left;padding:20px 22px;font-family:var(--disp);font-weight:700;font-size:1.05rem;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px}
+.faq .chev{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.06);display:grid;place-items:center;transition:transform .25s,background .25s}
+.faq.open .chev{transform:rotate(45deg);background:var(--red)}
+.faq .answer{max-height:0;overflow:hidden;transition:max-height .32s ease}
+.faq .answer p{margin:0;padding:0 22px 22px;color:var(--muted);max-width:46em}
+.faq .answer a{color:#ff8b99;font-weight:700}
+#view-dev-breakdowns .final{text-align:center;padding:104px 0;background:radial-gradient(720px 400px at 50% 118%,rgba(232,38,61,.34),transparent 65%),var(--bg2);border-top:1px solid var(--line)}
+#view-dev-breakdowns .final h2{font-size:clamp(2.4rem,6.4vw,4.6rem);line-height:1;font-weight:800;margin:20px auto 18px;max-width:14em}
+#view-dev-breakdowns .final p{color:var(--muted);font-size:1.1rem;max-width:34em;margin:0 auto 32px}
+</style>
+
+<!-- ================= DEV BREAKDOWNS ================= -->
+<main class="view" id="view-dev-breakdowns" tabindex="-1" aria-label="Dev Breakdowns">
+  <div class="back-row"><a class="back-link" href="#home">← Home</a></div>
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="chip"><span class="dot"></span> Founding waitlist open · Issue #001 out</span>
+        <h1>They landed it.<br>I dissected <span class="serif-i">how.</span></h1>
+        <p class="lede">I'm a 3rd-year student. <strong>I don't have an internship yet.</strong> So every week I research one student developer who <strong>did</strong> land one — posts, portfolio, outreach, timeline, with sources — and turn it into a plan you can copy this week. <strong>Research, not guru teaching.</strong></p>
+        <div class="hero-ctas">
+          <a class="btn" href="#dev-breakdowns" data-scroll="d-join">Reserve my founding seat →</a>
+          <a class="btn btn-ghost" href="#dev-breakdowns" data-scroll="d-anatomy">Read Issue #001 free</a>
+        </div>
+        <p class="hero-note"><b>₹499/month</b> founding price · free to join the waitlist<br>No payment today · no internship guarantee · cancel anytime later</p>
+      </div>
+      <div class="dossier" aria-label="Dev Breakdowns Issue 001 dossier">
+        <div class="dossier-head"><span><b>Issue #001</b> · Internship win</span><span>Fanisin</span></div>
+        <div class="dossier-body">
+          <h3>Ninad Naik: “Proof beats follow-up.”</h3>
+          <p>100+ personalised cold messages earned a founder call. Three days of silence followed. He built a small AI project overnight, sent one line of proof — and landed the internship.</p>
+          <div class="stat-row">
+            <div><b>100+</b><span>Cold messages sent</span></div>
+            <div><b>1</b><span>Founder call</span></div>
+            <div><b>3d</b><span>Silence</span></div>
+            <div><b>1</b><span>Night build → offer</span></div>
+          </div>
+          <p style="margin:18px 0 0;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--dim)">SOURCE: HIS PUBLIC LINKEDIN POST · FULL ANATOMY BELOW ↓</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker dark" aria-hidden="true"><div class="ticker-track" data-ticker="Internship teardowns|LinkedIn hooks|Outreach scripts|Portfolio structure|Project build plans|Referral asks|README that sells|Build in public"></div></div>
+
+  <section id="d-anatomy">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>01</b>Anatomy of a breakdown</div>
+        <div>
+          <h2 class="title">This is what members get. <span class="serif-i" style="color:var(--red2)">Every week.</span></h2>
+          <p class="sec-lede">Not motivation. Not “10 tips.” One real student, one real result — the story, the pattern underneath it, your 7-day copy, and the exact templates. <strong>Issue #001 is open below.</strong></p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Issue 001 anatomy">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="story"><span class="tn">01</span> The Story</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="pattern"><span class="tn">02</span> The Pattern</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="plan"><span class="tn">03</span> Copy-This 7-Day Plan</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="templates"><span class="tn">04</span> Templates 🔒</button>
+      </div>
+
+      <div class="tab-panel active" data-panel="story" role="tabpanel">
+        <div class="anatomy-grid">
+          <ol class="timeline">
+            <li><span class="dot">1</span><span class="when">The grind</span><h3>100+ personalised cold messages</h3><p>Not copy-paste spam. Ninad researched founders and teams, then wrote messages that referenced <strong>their</strong> work. Volume with relevance — the part most students skip because it's slow.</p></li>
+            <li><span class="dot">2</span><span class="when">The opening</span><h3>One founder call</h3><p>Out of 100+ messages, a founder at Fanisin replied and got on a call. That's the real conversion rate of cold outreach — and why the follow-up matters more than the first message.</p></li>
+            <li><span class="dot">3</span><span class="when">The silence</span><h3>Three days. Nothing.</h3><p>This is where 99% of students send “Hi, just checking in 🙂” — a message that asks for attention and gives nothing back. It almost never works, and it quietly lowers your value.</p></li>
+            <li><span class="dot">4</span><span class="when">The move</span><h3>Built a small AI project in one night</h3><p>Instead of a nudge, he built something relevant to the company — small, focused, finished. One night of work that answered the only question the founder had: <strong>can this person actually build?</strong></p></li>
+            <li><span class="dot">5</span><span class="when">The close</span><h3>One line of proof → internship</h3><p>He sent the project with a single line. No essay, no begging. The proof did the talking, the conversation restarted, and he landed the internship at Fanisin.</p></li>
+          </ol>
+          <aside class="side-card">
+            <h3>Why this story matters</h3>
+            <ul>
+              <li><span class="tick">✓</span> He wasn't the most qualified applicant — he was the most <em>evident</em> one.</li>
+              <li><span class="tick">✓</span> The project didn't need to be big. It needed to be <em>relevant and finished</em>.</li>
+              <li><span class="tick">✓</span> Silence isn't rejection. It's a test most people fail with a weak follow-up.</li>
+              <li><span class="tick">✓</span> Every step here is copyable by a student with a laptop and a week.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="pattern" role="tabpanel">
+        <div class="formula">
+          <div class="formula-row"><span class="fn">01</span><div><h3>Personalised volume earns the conversation</h3><p>100+ messages sounds like spam until you see the personalisation. Relevance is what separates outreach from noise — and it's the entry ticket, not the win.</p></div></div>
+          <div class="formula-row"><span class="fn">02</span><div><h3>Silence is information, not rejection</h3><p>Founders are busy, not cruel. Three quiet days means your file is in a pile. The question is what makes you climb out of it.</p></div></div>
+          <div class="formula-row"><span class="fn">03</span><div><h3>Proof beats follow-up — every time</h3><p>“Just checking in” spends social capital. A finished, relevant build <em>deposits</em> it. You stop being an applicant and start being a preview of the hire.</p></div></div>
+          <div class="formula-row"><span class="fn">04</span><div><h3>Small + relevant + finished &gt; big + generic + someday</h3><p>One night, one focused AI project, aimed at their world. Scope is a feature: it proves speed, taste and follow-through in a single link.</p></div></div>
+          <div class="formula-row"><span class="fn">05</span><div><h3>One line. Let the work talk.</h3><p>The shorter the message, the stronger the signal. Confidence reads as brevity when there's proof attached.</p></div></div>
+        </div>
+        <div class="caveat"><strong>Honest caveats:</strong> this is one student's story from his own public post — not a controlled experiment. Timing and luck played a part, and 100+ messages is real work. The pattern raises your odds; it doesn't guarantee an offer. Anyone who promises otherwise is selling you something.</div>
+      </div>
+
+      <div class="tab-panel" data-panel="plan" role="tabpanel">
+        <div class="plan-head">
+          <p><strong style="color:var(--text)">Your version, this week.</strong> Tap each day as you finish it — this is the exact shape of the action plan inside every breakdown.</p>
+          <span class="plan-progress"><b id="planCount">0</b> / 7 DAYS DONE</span>
+        </div>
+        <div class="plan-bar" aria-hidden="true"><i id="planBar"></i></div>
+        <div class="days" id="planDays"></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
+          <button class="btn btn-ghost" id="d-downloadChecklist" type="button">⬇ Download the 7-Day Checklist (.txt)</button>
+          <a class="btn" href="#dev-breakdowns" data-scroll="d-join">Get plans like this weekly →</a>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="templates" role="tabpanel">
+        <div class="locked-wrap">
+          <div class="locked-blur" aria-hidden="true">
+            <b>TEMPLATE 01 — THE PERSONALISED COLD MESSAGE</b><br>
+            Hi [Name], I saw [specific thing they shipped] and noticed [observation]…<br>
+            I'm a [year] student building [relevant project]. I made [proof] for [their use case]…<br>
+            <b>TEMPLATE 02 — THE ONE-LINE PROOF FOLLOW-UP</b><br>
+            [Name] — built this last night thinking about [their problem]: [link]. Happy to walk you through it in 10 minutes.<br>
+            <b>TEMPLATE 03 — THE OVERNIGHT BUILD BRIEF</b><br>
+            Pick: [their product surface] · Scope: [one feature] · Ship: [live link + 60s demo]…
+          </div>
+          <div class="locked-overlay">
+            <span class="lock" aria-hidden="true">🔒</span>
+            <h3>The exact words are for members.</h3>
+            <p>Founding members get the fill-in-the-blank cold message, the one-line proof follow-up, and the overnight-build brief from Issue #001 — plus every template from every future issue.</p>
+            <a class="btn" href="#dev-breakdowns" data-scroll="d-join">Unlock with a founding seat →</a>
+          </div>
+        </div>
+        <div class="template-list">
+          <div><span class="mono">Template 01 · Locked</span><b>Personalised cold message</b><span>The structure behind 100+ messages that didn't read like spam.</span></div>
+          <div><span class="mono">Template 02 · Locked</span><b>One-line proof follow-up</b><span>What to send instead of “just checking in” — word for word.</span></div>
+          <div><span class="mono">Template 03 · Locked</span><b>Overnight build brief</b><span>How to scope a one-night project a founder actually opens.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="d-library">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>02</b>The founding library</div>
+        <div>
+          <h2 class="title">Planned breakdowns, <span class="serif-i" style="color:var(--red2)">ready to unlock.</span></h2>
+          <p class="sec-lede">The first library we're building. Waitlist members vote on which breakdowns drop in month one — your goals shape the research.</p>
+        </div>
+      </div>
+      <div class="lib-filters" role="group" aria-label="Filter planned breakdowns">
+        <button class="lib-filter active" data-filter="all">All</button>
+        <button class="lib-filter" data-filter="internship">Internship wins</button>
+        <button class="lib-filter" data-filter="linkedin">LinkedIn growth</button>
+        <button class="lib-filter" data-filter="projects">Projects &amp; portfolio</button>
+      </div>
+      <div class="lib-list" id="d-libList"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="d-pricing">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>03</b>Founding pricing</div>
+        <div>
+          <h2 class="title">Less than one pizza. <span class="serif-i" style="color:var(--red2)">More useful.</span></h2>
+          <p class="sec-lede">You're paying for saved research time, patterns and templates — <strong>not a promised internship.</strong> Waitlist first, payment only when the library opens. If it never opens, you've lost nothing.</p>
+        </div>
+      </div>
+      <div class="price-grid">
+        <div class="reveal">
+          <div class="stack">
+            <div class="stack-row"><div><b>Weekly breakdowns</b><span>One student winner dissected — story, pattern, caveats, sources.</span></div><span class="freq">4× / month</span></div>
+            <div class="stack-row"><div><b>Copy-this templates</b><span>Cold messages, proof follow-ups, hooks, referral asks — fill in the blanks.</span></div><span class="freq">Every issue</span></div>
+            <div class="stack-row"><div><b>7-day action plans</b><span>Each breakdown ends with your version, day by day, like Issue #001 above.</span></div><span class="freq">Every issue</span></div>
+            <div class="stack-row"><div><b>Full library access</b><span>Every past breakdown and template, searchable when you need it.</span></div><span class="freq">Always on</span></div>
+            <div class="stack-row"><div><b>Vote on what's next</b><span>Founding members pick upcoming breakdowns and template drops.</span></div><span class="freq">Founding perk</span></div>
+            <div class="stack-total">
+              <div><span class="amt">₹499<small> / month</small></span><p>Founding price, locked in for waitlist members. Public price rises after the founding cohort.</p></div>
+              <span class="chip"><span class="dot"></span> No payment today</span>
+            </div>
+          </div>
+          <div class="price-math">
+            <div><b>≈₹17</b><span>Per day</span></div>
+            <div><b>≈₹125</b><span>Per weekly breakdown</span></div>
+            <div><b>₹0</b><span>To join the waitlist</span></div>
+          </div>
+        </div>
+        <div class="join-card reveal" id="d-join">
+          <p class="eyebrow">Founding waitlist</p>
+          <h3 style="margin-top:10px">Reserve your founding seat</h3>
+          <p>Free to join. Founding members lock ₹499/month for as long as they stay — before the public price goes up.</p>
+          <form class="waitlist-form" novalidate>
+            <div class="field"><label for="d-name1">Your name</label><input id="d-name1" name="name" type="text" placeholder="e.g. Aarav Sharma" autocomplete="name"></div>
+            <div class="field"><label for="d-email1">Email address</label><input id="d-email1" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+            <div class="field"><label for="d-goal1">I'm mainly here for</label>
+              <select id="d-goal1" name="goal">
+                <option>Landing an internship</option><option>Growing on LinkedIn</option><option>Building hire-worthy projects</option><option>A portfolio that gets replies</option><option>All of it</option>
+              </select>
+            </div>
+            <button class="btn" type="submit">Save my founding spot →</button>
+            <div class="form-msg" role="status" aria-live="polite"></div>
+          </form>
+          <p class="form-note">Signups are being connected to a form provider. Until then, joining takes one extra tap — we'll show you exactly how. No spam, ever.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>04</b>Fit check</div>
+        <div><h2 class="title">Who this is for. <span class="serif-i" style="color:var(--red2)">And who it isn't.</span></h2></div>
+      </div>
+      <div class="for-grid">
+        <div class="for-card yes reveal">
+          <h3>✓ Join if…</h3>
+          <ul>
+            <li><span class="mark">✓</span><span>You can code but feel <strong>invisible</strong> — no replies, no referrals, no interview calls.</span></li>
+            <li><span class="mark">✓</span><span>You're preparing for <strong>internship or placement season</strong> and want patterns, not platitudes.</span></li>
+            <li><span class="mark">✓</span><span>You'd rather <strong>copy what worked</strong> for a real student than guess for six months.</span></li>
+            <li><span class="mark">✓</span><span>You want templates you'll actually send — outreach, hooks, follow-ups.</span></li>
+          </ul>
+        </div>
+        <div class="for-card no reveal">
+          <h3>✕ Skip if…</h3>
+          <ul>
+            <li><span class="mark">✕</span><span>You want a <strong>guaranteed internship</strong>. Nobody honest sells that. Especially not me.</span></li>
+            <li><span class="mark">✕</span><span>You want a coding course. This is <strong>research on getting noticed</strong>, not DSA lectures.</span></li>
+            <li><span class="mark">✕</span><span>You won't do the weekly action plan. Reading alone changes nothing.</span></li>
+            <li><span class="mark">✕</span><span>You need a guru with a logo wall. I'm a student in the same race — that's the point.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="d-founder">
+    <div class="wrap founder">
+      <div class="founder-card reveal">
+        <div class="avatar" aria-hidden="true">&lt;K/&gt;</div>
+        <b>Karan OCH</b>
+        <span>3rd-year B.Tech CS · full-stack MERN developer</span>
+        <span class="mono">Status: chasing internship #1, in public</span>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">Who's building this — honestly</p>
+        <h2>Hi, I'm Karan. I don't have an internship yet.</h2>
+        <p>I'm not a guru and I'm not teaching from success. I'm in the same placement race you are — which is exactly why this exists.</p>
+        <blockquote>“Every week I study one student developer who did land one — their posts, portfolio, projects, timeline — and I break down exactly what worked. I'm applying the same patterns to my own journey, in public.”</blockquote>
+        <p>Members pay for <strong>saved research time, patterns and templates</strong> — hours of studying, distilled, with sources as proof. Not for a promised result.</p>
+        <p class="eyebrow" style="color:var(--dim);margin-bottom:12px">Proof of building (not of being hired)</p>
+        <ul class="proof-list"><li><b>pulseFitX</b></li><li><b>KenOS</b></li><li><b>XORA</b></li><li><b>Cara</b></li><li><b>ohiocodehunter.com</b></li></ul>
+        <div class="objection">
+          <p class="q">“You don't even have an internship — why listen to you?”</p>
+          <p class="a">Correct — that's exactly why I do this. I'm not teaching from success; I'm researching people who succeeded and saving you the hours of studying them yourself. Watch whether it works for me, too. If it doesn't, you'll see that in public as well.</p>
+        </div>
+        <p style="margin-top:22px"><a href="https://ohiocodehunter.com" target="_blank" rel="noopener" style="color:#ff8b99;font-weight:800;text-decoration:none">See my work at ohiocodehunter.com →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="d-faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>05</b>Questions</div>
+        <div><h2 class="title">Before you join</h2></div>
+      </div>
+      <div class="faq-list" id="d-faqList"></div>
+    </div>
+  </section>
+
+  <div class="final">
+    <div class="wrap">
+      <span class="chip"><span class="dot"></span> Founding seats are waitlist-only</span>
+      <h2>Your next message could be the one that <span class="serif-i" style="color:var(--red2)">gets a reply.</span></h2>
+      <p>Join the waitlist free, read Issue #001 above, and be first in when doors open at ₹499/month.</p>
+      <a class="btn" href="#dev-breakdowns" data-scroll="d-join">Reserve my founding seat →</a>
+    </div>
+  </div>
+
+  <div class="cross-wrap" style="padding-top:72px"><div class="cross">
+    <div><p class="eyebrow">Also from Karan OCH</p>
+    <h2>Need the portfolio page itself?</h2>
+    <p>Dev Breakdowns shows the patterns. If you want your own hireable portfolio website built for you — custom, mobile-first, from ₹7,999 — that's the Portfolio Service.</p></div>
+    <a class="btn" href="#portfolio-service">Open Portfolio Service →</a>
+  </div></div>
+
+  <div class="sticky-cta">
+    <div class="price"><b>₹499/mo</b><span>Founding · waitlist free</span></div>
+    <a class="btn" href="#dev-breakdowns" data-scroll="d-join">Reserve founding seat</a>
+  </div>
+</main>
+
+<style>
+/* ============ PORTFOLIO SERVICE ============ */
+#view-portfolio-service .hero{padding:52px 0 80px;position:relative;overflow:hidden}
+#view-portfolio-service .hero::before{content:"HIRE ME";position:absolute;left:-1%;bottom:-7%;font-family:var(--disp);font-weight:800;font-size:clamp(7rem,19vw,17rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(244,239,232,.06);pointer-events:none;white-space:nowrap}
+#view-portfolio-service .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;position:relative}
+@media(max-width:980px){#view-portfolio-service .hero-grid{grid-template-columns:1fr;gap:44px}}
+#view-portfolio-service h1{font-size:clamp(2.9rem,6.8vw,5.4rem);line-height:.99;font-weight:800;margin:22px 0 20px}
+#view-portfolio-service h1 .serif-i{color:var(--red2)}
+#view-portfolio-service .lede{font-size:1.14rem;color:var(--muted);max-width:32em;margin:0 0 28px}
+#view-portfolio-service .lede strong{color:var(--text)}
+#view-portfolio-service .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+#view-portfolio-service .hero-note{font-family:var(--mono);font-size:.76rem;color:var(--dim);letter-spacing:.04em;line-height:1.9}
+#view-portfolio-service .hero-note b{color:var(--green)}
+/* live mock */
+.mock-wrap{position:relative}
+.mock{border:1px solid var(--line2);border-radius:12px;background:#141118;box-shadow:0 44px 100px rgba(0,0,0,.6);overflow:hidden;transform:rotate(1.2deg);transition:background .35s,color .35s}
+.mock-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.3)}
+.mock-bar i{width:11px;height:11px;border-radius:50%;background:#3a2f38;display:block}
+.mock-bar i:first-child{background:var(--red)}
+.mock-url{margin-left:10px;flex:1;font-family:var(--mono);font-size:.78rem;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:7px;padding:6px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock-body{padding:32px 30px 26px;transition:background .35s}
+.mock-kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--red2);text-transform:uppercase}
+.mock-name{font-family:var(--disp);font-size:clamp(2rem,4.6vw,2.9rem);font-weight:800;letter-spacing:-.03em;line-height:1.02;margin:10px 0 0;word-break:break-word}
+.mock-role{color:var(--muted);margin-top:9px;font-size:.98rem}
+.mock-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.mock-tags span{font-family:var(--mono);font-size:.72rem;color:#ffd7dc;border:1px solid rgba(255,70,94,.4);background:var(--red-soft);padding:5px 11px;border-radius:999px}
+.mock-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.mock-card{border:1px solid var(--line);border-radius:9px;padding:15px;background:rgba(0,0,0,.28)}
+.mock-card b{display:block;font-family:var(--disp);font-size:.98rem}
+.mock-card span{color:var(--muted);font-size:.8rem}
+.mock-card .bar{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--red),transparent);margin-top:12px}
+.mock-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding-top:17px;border-top:1px solid var(--line);flex-wrap:wrap}
+.mock-foot .mono{font-size:.74rem;color:var(--dim)}
+.mock-foot .pill{background:var(--red);color:#fff;font-weight:800;font-size:.85rem;padding:8px 16px;border-radius:999px}
+/* mock themes */
+.mock[data-theme="mono"]{background:#101010}
+.mock[data-theme="mono"] .mock-kicker{color:#f4efe8}
+.mock[data-theme="mono"] .mock-tags span{color:#eee;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.07)}
+.mock[data-theme="mono"] .mock-card .bar{background:linear-gradient(90deg,#f4efe8,transparent)}
+.mock[data-theme="mono"] .mock-foot .pill{background:#f4efe8;color:#111}
+.mock[data-theme="paper"]{background:#f4efe8;color:#17121a}
+.mock[data-theme="paper"] .mock-bar{background:#e9e1d4;border-bottom-color:rgba(23,18,26,.15)}
+.mock[data-theme="paper"] .mock-url{background:rgba(23,18,26,.06);border-color:rgba(23,18,26,.18);color:#554a58}
+.mock[data-theme="paper"] .mock-role,.mock[data-theme="paper"] .mock-card span{color:#554a58}
+.mock[data-theme="paper"] .mock-card{background:#fff;border-color:rgba(23,18,26,.14)}
+.mock[data-theme="paper"] .mock-foot{border-top-color:rgba(23,18,26,.15)}
+.mock[data-theme="paper"] .mock-foot .mono{color:#8a7f8c}
+.mock-controls{margin-top:24px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:20px}
+.mock-controls label{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:9px}
+.mock-controls input{width:100%;background:#0b0a0f;border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:12px 15px;min-height:50px;font-size:1rem;outline:none}
+.mock-controls input:focus{border-color:var(--red2);box-shadow:0 0 0 3px rgba(232,38,61,.22)}
+.theme-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.theme-btn{flex:1;border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:999px;padding:11px 14px;font-weight:800;font-size:.88rem;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.theme-btn i{width:14px;height:14px;border-radius:50%;display:block;border:1px solid var(--line2)}
+.theme-btn[aria-pressed="true"]{background:var(--paper);color:#141017;border-color:var(--paper)}
+.mock-caption{margin-top:14px;color:var(--dim);font-size:.88rem;text-align:center}
+.mock-caption a{color:#ff8b99;font-weight:700}
+/* before / after */
+.ba{border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--panel)}
+.ba-stage{position:relative;min-height:380px}
+.ba-side{position:absolute;inset:0;padding:36px}
+.ba-before{background:#191419;color:var(--muted)}
+.ba-after{background:linear-gradient(150deg,#2a0f18,#14101c 70%);clip-path:inset(0 0 0 var(--split,50%))}
+.ba-tag{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.ba-before .ba-tag{color:var(--dim)}
+.ba-after .ba-tag{color:var(--red2);text-align:right;display:block}
+.ba h3{font-size:clamp(1.6rem,3.6vw,2.4rem);margin:14px 0 10px;line-height:1.08;max-width:11em}
+.ba-after h3{margin-left:auto;text-align:right}
+.ba p{margin:0;max-width:24em;font-size:.97rem}
+.ba-after p{margin-left:auto;text-align:right;color:var(--muted)}
+.ba-lines{margin-top:24px;display:grid;gap:9px;max-width:300px}
+.ba-lines i{display:block;height:9px;border-radius:99px;background:rgba(255,255,255,.14)}
+.ba-after .ba-lines{margin-left:auto}
+.ba-after .ba-lines i{background:linear-gradient(90deg,transparent,var(--red2))}
+.ba-divider{position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;background:var(--paper);transform:translateX(-1px);pointer-events:none}
+.ba-divider::after{content:"⇔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--paper);color:#141017;display:grid;place-items:center;font-weight:900}
+.ba-controls{padding:20px 24px;border-top:1px solid var(--line);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ba-controls label{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.ba-controls input[type="range"]{flex:1;min-width:180px;accent-color:var(--red);min-height:44px}
+@media(max-width:640px){.ba-stage{min-height:440px}.ba-side{padding:26px 22px}}
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.proj{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:30px;position:relative;overflow:hidden;min-height:240px;display:flex;flex-direction:column}
+.proj:nth-child(1){grid-column:span 7}
+.proj:nth-child(2){grid-column:span 5}
+.proj:nth-child(3){grid-column:span 5}
+.proj:nth-child(4){grid-column:span 7}
+@media(max-width:860px){.proj{grid-column:span 12 !important}}
+.proj::after{content:attr(data-ghost);position:absolute;right:6px;bottom:-26px;font-family:var(--disp);font-weight:800;font-size:6.2rem;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,70,94,.22);pointer-events:none}
+.proj .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red2);font-weight:700}
+.proj h3{font-size:clamp(2rem,4.4vw,3.1rem);margin:auto 0 8px;line-height:1;font-weight:800;position:relative;z-index:1}
+.proj p{margin:0;color:var(--muted);max-width:26em;position:relative;z-index:1}
+.proj .idx{position:absolute;top:24px;right:26px;font-family:var(--mono);color:var(--dim);font-size:.8rem}
+.proj:hover{border-color:rgba(255,70,94,.5)}
+/* estimator + brief */
+.est-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:start}
+@media(max-width:980px){.est-grid{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:32px}
+@media(max-width:560px){.panel{padding:24px 20px}}
+.panel h3{margin:0 0 6px;font-size:1.45rem}
+.panel .sub{color:var(--muted);margin:0 0 24px;font-size:.95rem}
+fieldset.field{border:0;margin:0 0 20px;padding:0}
+.field legend{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:9px}
+.field .hint{text-transform:none;letter-spacing:0;font-family:"Manrope",sans-serif;font-size:.82rem}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip-btn{min-height:46px;padding:10px 17px;border-radius:999px;cursor:pointer;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--muted);font-weight:700;font-size:.92rem;transition:all .13s}
+.chip-btn:hover{border-color:rgba(255,70,94,.6);color:#fff}
+.chip-btn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.chip-btn .add{font-family:var(--mono);font-size:.72rem;opacity:.85;margin-left:6px}
+.est-out{position:sticky;top:96px}
+@media(max-width:980px){.est-out{position:static}}
+.estimate{border:1px solid rgba(255,70,94,.5);border-radius:12px;background:linear-gradient(160deg,#28111a,#150e16 68%);padding:28px;margin-bottom:16px}
+.estimate .lbl{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ff8b99}
+.estimate .range{font-family:var(--disp);font-size:clamp(2rem,5vw,2.9rem);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:12px 0 8px}
+.estimate p{color:var(--muted);margin:0;font-size:.93rem}
+.estimate .breakdown{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.estimate .breakdown div{display:flex;justify-content:space-between;gap:16px}
+.estimate .breakdown b{color:var(--text)}
+.preview{white-space:pre-wrap;word-break:break-word;background:#0b0a0f;border:1px solid var(--line);border-radius:10px;padding:20px;font-family:var(--mono);font-size:.84rem;line-height:1.7;color:#eadfe2;min-height:250px}
+.preview-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:16px}
+.preview-actions .btn{flex:1;min-width:160px}
+.copied{color:var(--green);font-weight:800;font-size:.9rem;margin-top:12px;min-height:22px}
+.honest{margin-top:14px;font-size:.9rem;color:var(--muted);border-left:3px solid var(--red);padding:4px 0 4px 15px;line-height:1.6}
+.honest strong{color:var(--text)}
+.honest a{color:#ff8b99;font-weight:700}
+/* included + process */
+.included-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+@media(max-width:940px){.included-grid{grid-template-columns:1fr}}
+ul.included{list-style:none;margin:0;padding:0}
+ul.included li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+ul.included li:first-child{padding-top:4px}
+ul.included li:last-child{border-bottom:0}
+ul.included strong{color:var(--text)}
+ul.included .tick{flex:none;width:25px;height:25px;border-radius:7px;display:grid;place-items:center;background:var(--red-soft);color:var(--red2);font-weight:900;font-size:.82rem;margin-top:1px}
+.price-card{border:1px solid rgba(255,70,94,.5);border-radius:12px;padding:34px;background:linear-gradient(165deg,#28111a,#150e16 65%);position:sticky;top:96px}
+@media(max-width:940px){.price-card{position:static}}
+.price-card .from{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;color:#ff8b99;text-transform:uppercase;font-weight:700}
+.price-card .price{font-family:var(--disp);font-size:3.6rem;font-weight:800;letter-spacing:-.04em;line-height:1;margin:14px 0 6px}
+.price-card .price small{font-size:1.05rem;color:var(--muted);letter-spacing:0}
+.price-card p{color:var(--muted);margin:12px 0 0}
+.price-card .btn{width:100%;margin-top:24px}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.p-step{padding:30px 26px 36px;background:var(--panel);border-left:1px solid var(--line);position:relative}
+.p-step:first-child{border-left:0}
+.p-step .n{font-family:var(--disp);font-size:3rem;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--red2)}
+.p-step h3{margin:18px 0 8px;font-size:1.2rem}
+.p-step p{margin:0;color:var(--muted);font-size:.94rem}
+@media(max-width:940px){.process{grid-template-columns:1fr 1fr}.p-step{border-top:1px solid var(--line)}.p-step:nth-child(odd){border-left:0}}
+@media(max-width:560px){.process{grid-template-columns:1fr}.p-step{border-left:0}}
+#view-portfolio-service .final{text-align:center;padding:104px 0;background:radial-gradient(720px 400px at 50% 118%,rgba(232,38,61,.34),transparent 65%),var(--bg2);border-top:1px solid var(--line)}
+#view-portfolio-service .final h2{font-size:clamp(2.4rem,6.4vw,4.6rem);line-height:1;font-weight:800;margin:0 auto 18px;max-width:14em}
+#view-portfolio-service .final p{color:var(--muted);font-size:1.1rem;max-width:34em;margin:0 auto 32px}
+#view-portfolio-service .final .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+</style>
+
+<!-- ================= PORTFOLIO SERVICE ================= -->
+<main class="view" id="view-portfolio-service" tabindex="-1" aria-label="Portfolio Service">
+  <div class="back-row"><a class="back-link" href="#home">← Home</a></div>
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="chip"><span class="dot"></span> Now booking portfolio builds</span>
+        <h1>Your resume is a PDF. Your competition has <span class="serif-i">a link.</span></h1>
+        <p class="lede">I'm <strong>Karan OCH</strong> — 3rd-year B.Tech CS student, full-stack MERN developer. I build fast, custom portfolio websites for <strong>students and creators</strong> whose work deserves better than a Drive link nobody opens.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="#portfolio-service" data-scroll="p-estimator">Estimate my site →</a>
+          <a class="btn btn-ghost" href="https://ohiocodehunter.com" target="_blank" rel="noopener">See my own portfolio</a>
+        </div>
+        <p class="hero-note"><b>From ₹7,999</b> per site · fixed quote in writing before work starts<br>No fake testimonials · no agency hand-off · you deal with me directly</p>
+      </div>
+      <div class="mock-wrap">
+        <div class="mock" id="p-mock" data-theme="crimson" aria-label="Interactive portfolio preview">
+          <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url" id="p-mockUrl">yourname.dev</span></div>
+          <div class="mock-body">
+            <div class="mock-kicker">Hello, I'm</div>
+            <div class="mock-name" id="p-mockName">Your Name</div>
+            <div class="mock-role" id="p-mockRole">Developer · builder · open to internships</div>
+            <div class="mock-tags"><span>React</span><span>Node.js</span><span>Projects</span><span>Resume</span></div>
+            <div class="mock-cards">
+              <div class="mock-card"><b>Featured project</b><span>What you built, and why it matters</span><div class="bar"></div></div>
+              <div class="mock-card"><b>Experience</b><span>Internships, clubs, hackathons</span><div class="bar"></div></div>
+            </div>
+            <div class="mock-foot"><span class="mono">github.com/you</span><span class="pill">Hire me →</span></div>
+          </div>
+        </div>
+        <div class="mock-controls">
+          <label for="p-previewName">Try it — type your name</label>
+          <input id="p-previewName" type="text" placeholder="e.g. Priya Sharma" autocomplete="name">
+          <div class="theme-row" role="group" aria-label="Preview style">
+            <button type="button" class="theme-btn" data-theme="crimson" aria-pressed="true"><i style="background:#e8263d"></i>Crimson</button>
+            <button type="button" class="theme-btn" data-theme="mono" aria-pressed="false"><i style="background:#111"></i>Mono</button>
+            <button type="button" class="theme-btn" data-theme="paper" aria-pressed="false"><i style="background:#f4efe8"></i>Editorial</button>
+          </div>
+        </div>
+        <p class="mock-caption">A taste of the shape. The real example is mine — <a href="https://ohiocodehunter.com" target="_blank" rel="noopener">ohiocodehunter.com</a></p>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker dark" aria-hidden="true"><div class="ticker-track" data-ticker="Students applying for internships|Creators posting &amp; pitching|Freelancers selling a skill|One link for LinkedIn, resume &amp; DMs|Mobile-first · fast · custom"></div></div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>01</b>The difference</div>
+        <div>
+          <h2 class="title">Drag it. <span class="serif-i" style="color:var(--red2)">Feel the upgrade.</span></h2>
+          <p class="sec-lede">Same person. Same projects. One version gets skimmed and forgotten — the other gets shared, saved and replied to.</p>
+        </div>
+      </div>
+      <div class="ba reveal" id="baBox">
+        <div class="ba-stage">
+          <div class="ba-side ba-before">
+            <span class="ba-tag">Before — resume_final_v7.pdf</span>
+            <h3>Buried in a downloads folder.</h3>
+            <p>Plain text, broken formatting on phones, projects described in one line each. Opened once, if you're lucky.</p>
+            <div class="ba-lines" aria-hidden="true"><i style="width:82%"></i><i style="width:64%"></i><i style="width:74%"></i><i style="width:48%"></i></div>
+          </div>
+          <div class="ba-side ba-after">
+            <span class="ba-tag">After — yourname.dev</span>
+            <h3>One link. Instantly hireable.</h3>
+            <p>Your best work up front, story and proof in 30 seconds, resume and contact one tap away — on any phone, anywhere.</p>
+            <div class="ba-lines" aria-hidden="true"><i style="width:82%"></i><i style="width:64%"></i><i style="width:74%"></i><i style="width:48%"></i></div>
+          </div>
+          <div class="ba-divider" aria-hidden="true"></div>
+        </div>
+        <div class="ba-controls">
+          <label for="baRange">Before ⇔ After</label>
+          <input type="range" id="baRange" min="4" max="96" value="50" aria-label="Reveal before and after comparison">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="p-work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>02</b>Proof of building</div>
+        <div>
+          <h2 class="title">Judge me by <span class="serif-i" style="color:var(--red2)">what I've built.</span></h2>
+          <p class="sec-lede">No borrowed logos, no invented client list. These are featured projects from my own portfolio — open them, poke around, and decide if you want that standard on your site.</p>
+        </div>
+      </div>
+      <div class="projects">
+        <article class="proj reveal" data-ghost="pF"><span class="tag">Featured build</span><span class="idx">01 / 04</span><h3>pulseFitX</h3><p>One of the featured projects on my portfolio at ohiocodehunter.com.</p></article>
+        <article class="proj reveal" data-ghost="K"><span class="tag">Featured build</span><span class="idx">02 / 04</span><h3>KenOS</h3><p>One of the featured projects on my portfolio at ohiocodehunter.com.</p></article>
+        <article class="proj reveal" data-ghost="X"><span class="tag">Featured build</span><span class="idx">03 / 04</span><h3>XORA</h3><p>One of the featured projects on my portfolio at ohiocodehunter.com.</p></article>
+        <article class="proj reveal" data-ghost="Ca"><span class="tag">Featured build</span><span class="idx">04 / 04</span><h3>Cara</h3><p>One of the featured projects on my portfolio at ohiocodehunter.com.</p></article>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+        <a class="btn" href="https://ohiocodehunter.com" target="_blank" rel="noopener">View them on ohiocodehunter.com</a>
+        <a class="btn btn-ghost" href="https://github.com/ohiocodehunter" target="_blank" rel="noopener">github.com/ohiocodehunter</a>
+      </div>
+      <p class="honest" style="margin-top:26px;max-width:52em"><strong>Straight talk:</strong> I'm a student developer building this service now, so I won't dress it up with fake testimonials or client counts. My portfolio and GitHub are the proof on offer — and your site gets the same care I put into mine.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="p-included">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>03</b>Included &amp; price</div>
+        <div><h2 class="title">What you get, <span class="serif-i" style="color:var(--red2)">and what it costs.</span></h2></div>
+      </div>
+      <div class="included-grid">
+        <div class="panel reveal">
+          <h3>Every build includes</h3>
+          <p class="sub">The base build, done properly — not a template with your name swapped in.</p>
+          <ul class="included">
+            <li><span class="tick">✓</span><span><strong>A custom-designed portfolio site</strong> — designed around you and your work.</span></li>
+            <li><span class="tick">✓</span><span><strong>Home, projects, about &amp; contact</strong> — structured so visitors find the good stuff fast.</span></li>
+            <li><span class="tick">✓</span><span><strong>Mobile-first layout</strong> — most people open your link on a phone; that's where it shines first.</span></li>
+            <li><span class="tick">✓</span><span><strong>Your links wired in</strong> — resume, GitHub, LinkedIn and socials, one tap from anywhere.</span></li>
+            <li><span class="tick">✓</span><span><strong>Fast, lightweight build</strong> — no page-builder bloat slowing your first impression.</span></li>
+            <li><span class="tick">✓</span><span><strong>Launch help</strong> — getting it live, plus how to update it as your work grows.</span></li>
+          </ul>
+        </div>
+        <aside class="price-card reveal">
+          <div class="from">Starting price</div>
+          <div class="price">₹7,999 <small>/ site</small></div>
+          <p>One clear starting point. Extras — blog, music/media page, services section, contact form — are estimated below and confirmed in a fixed quote from your brief.</p>
+          <a class="btn" href="#portfolio-service" data-scroll="p-estimator">Estimate my build →</a>
+          <p style="font-size:.88rem;color:var(--dim)">No surprise charges mid-build. If your brief needs more than the base, you'll see exactly why in the quote — before anything starts.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="p-estimator">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>04</b>Scope estimator + brief</div>
+        <div>
+          <h2 class="title">Build your brief. <span class="serif-i" style="color:var(--red2)">See your range.</span></h2>
+          <p class="sec-lede">Tap your options — the estimate updates live, anchored at the ₹7,999 base, and your enquiry message writes itself. Two minutes, no account, no spam.</p>
+        </div>
+      </div>
+      <div class="est-grid">
+        <form class="panel reveal" id="p-briefForm" autocomplete="off">
+          <h3>Your brief</h3>
+          <p class="sub">Everything here feeds the estimate and the message on the right.</p>
+          <div class="field">
+            <label for="p-f-name">Your name</label>
+            <input type="text" id="p-f-name" placeholder="e.g. Priya Sharma">
+          </div>
+          <fieldset class="field">
+            <legend>I am a…</legend>
+            <div class="chips" id="p-chips-role" role="group" aria-label="Who you are">
+              <button type="button" class="chip-btn" data-value="Student applying for internships/jobs" data-role-label="Developer · builder · open to internships" aria-pressed="true">Student</button>
+              <button type="button" class="chip-btn" data-value="Content creator" data-role-label="Creator · storyteller · open to collabs" aria-pressed="false">Creator</button>
+              <button type="button" class="chip-btn" data-value="Freelancer" data-role-label="Freelancer · available for projects" aria-pressed="false">Freelancer</button>
+              <button type="button" class="chip-btn" data-value="Other" data-role-label="Builder · open to opportunities" aria-pressed="false">Other</button>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="p-f-goal">What should the site do for you?</label>
+            <input type="text" id="p-f-goal" placeholder="e.g. Help me land a frontend internship">
+          </div>
+          <fieldset class="field">
+            <legend>Sections &amp; extras <span class="hint">(base build included; extras show their add-on)</span></legend>
+            <div class="chips" id="p-chips-sections" role="group" aria-label="Sections and extras">
+              <button type="button" class="chip-btn" data-value="Projects" data-price="0" aria-pressed="true">Projects<span class="add">included</span></button>
+              <button type="button" class="chip-btn" data-value="About / story" data-price="0" aria-pressed="true">About / story<span class="add">included</span></button>
+              <button type="button" class="chip-btn" data-value="Resume / CV link" data-price="0" aria-pressed="true">Resume link<span class="add">included</span></button>
+              <button type="button" class="chip-btn" data-value="Skills" data-price="0" aria-pressed="false">Skills<span class="add">included</span></button>
+              <button type="button" class="chip-btn" data-value="Blog / writing" data-price="2999" aria-pressed="false">Blog<span class="add">+₹2,999</span></button>
+              <button type="button" class="chip-btn" data-value="Music / media page" data-price="1999" aria-pressed="false">Music / media<span class="add">+₹1,999</span></button>
+              <button type="button" class="chip-btn" data-value="Services / pricing" data-price="1499" aria-pressed="false">Services<span class="add">+₹1,499</span></button>
+              <button type="button" class="chip-btn" data-value="Contact form" data-price="999" aria-pressed="false">Contact form<span class="add">+₹999</span></button>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="p-f-links">Links to your work <span class="hint" style="text-transform:none;letter-spacing:0;font-family:Manrope,sans-serif">(optional)</span></label>
+            <input type="text" id="p-f-links" placeholder="e.g. github.com/you, linkedin.com/in/you">
+          </div>
+          <div class="field">
+            <label for="p-f-timeline">When do you need it live?</label>
+            <select id="p-f-timeline">
+              <option data-rush="0">No fixed deadline</option>
+              <option data-rush="0">Within a month</option>
+              <option data-rush="999">Within 2 weeks (priority build)</option>
+              <option data-rush="1999">As soon as possible (rush build)</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="p-f-notes">Anything else?</label>
+            <textarea id="p-f-notes" rows="3" placeholder="e.g. I like dark minimal sites. Do you help with buying a domain?"></textarea>
+          </div>
+        </form>
+
+        <div class="est-out reveal">
+          <div class="estimate" aria-live="polite">
+            <span class="lbl">Indicative estimate</span>
+            <div class="range" id="p-estRange">₹7,999 – ₹9,999</div>
+            <p>Anchored at the ₹7,999 base build. Your <strong style="color:var(--text)">fixed quote</strong> is confirmed in writing from your brief — before any work or payment.</p>
+            <div class="breakdown" id="p-estBreakdown"></div>
+          </div>
+          <div class="panel">
+            <h3>Your enquiry message</h3>
+            <p class="sub">Written for you, updated as you tap.</p>
+            <div class="preview" id="p-preview" aria-live="polite"></div>
+            <div class="preview-actions">
+              <button type="button" class="btn" id="p-copyBtn">Copy message</button>
+              <a class="btn btn-ghost" href="https://ohiocodehunter.com" target="_blank" rel="noopener">Send via ohiocodehunter.com</a>
+            </div>
+            <div class="copied" id="p-copiedMsg" role="status"></div>
+            <p class="honest"><strong>How sending works:</strong> this page doesn't collect or store anything you type — there's no hidden form behind it. Copy your message and send it through <a href="https://ohiocodehunter.com" target="_blank" rel="noopener">ohiocodehunter.com</a>, and I'll reply with scope, fixed price and timeline.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="p-process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>05</b>Process</div>
+        <div><h2 class="title">Four steps. <span class="serif-i" style="color:var(--red2)">No agency theatre.</span></h2></div>
+      </div>
+      <div class="process reveal">
+        <div class="p-step"><div class="n">01</div><h3>Send your brief</h3><p>Use the estimator above — two minutes, and the message writes itself.</p></div>
+        <div class="p-step"><div class="n">02</div><h3>Get a fixed quote</h3><p>Scope, price and timeline in writing. Nothing starts until you're happy with all three.</p></div>
+        <div class="p-step"><div class="n">03</div><h3>I build, you review</h3><p>You see the real site taking shape and give feedback on it — not a static mockup.</p></div>
+        <div class="p-step"><div class="n">04</div><h3>Launch and share</h3><p>Your link goes live for your resume, LinkedIn and bio. Then it works while you sleep.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="p-faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>06</b>Questions</div>
+        <div><h2 class="title">Answered straight.</h2></div>
+      </div>
+      <div class="faq-list" id="p-faqList"></div>
+    </div>
+  </section>
+
+  <div class="final">
+    <div class="wrap">
+      <h2>Your work is already good. <span class="serif-i" style="color:var(--red2)">Give it a front door.</span></h2>
+      <p>Two minutes to build the brief, one message to send it. Scope, fixed price and timeline back in writing.</p>
+      <div class="row">
+        <a class="btn" href="#portfolio-service" data-scroll="p-estimator">Book my portfolio →</a>
+        <a class="btn btn-ghost" href="https://ohiocodehunter.com" target="_blank" rel="noopener">ohiocodehunter.com</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cross-wrap" style="padding-top:72px"><div class="cross">
+    <div><p class="eyebrow">Also from Karan OCH</p>
+    <h2>Want to learn what gets devs noticed?</h2>
+    <p>Dev Breakdowns is my weekly research into student developers who landed internships — posts, portfolio, projects, timeline, with templates. Founding waitlist free; ₹499/month at launch.</p></div>
+    <a class="btn" href="#dev-breakdowns">Open Dev Breakdowns →</a>
+  </div></div>
+
+  <div class="sticky-cta">
+    <div class="price"><b>From ₹7,999</b><span>Fixed quote first</span></div>
+    <a class="btn" href="#portfolio-service" data-scroll="p-estimator">Book my portfolio</a>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="foot-in">
+    <span><strong style="color:var(--text)">Karan OCH</strong> · Dev Breakdowns &amp; Portfolio Service</span>
+    <span class="foot-links">
+      <a href="#home">Home</a>
+      <a href="#dev-breakdowns">Dev Breakdowns</a>
+      <a href="#portfolio-service">Portfolio Service</a>
+      <a href="https://ohiocodehunter.com" target="_blank" rel="noopener">ohiocodehunter.com</a>
+      <a href="https://github.com/ohiocodehunter" target="_blank" rel="noopener">GitHub</a>
+    </span>
+    <span>Built in public. No hype, no guarantees.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function inr(n){return "₹"+n.toLocaleString("en-IN");}
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* tickers */
+document.querySelectorAll("[data-ticker]").forEach(function(track){
+  var items=track.getAttribute("data-ticker").split("|"),html="";
+  for(var r=0;r<2;r++)items.forEach(function(t){html+="<span>"+t+" &nbsp;<b>✦</b></span>";});
+  track.innerHTML=html;
+});
+
+/* cursor glow */
+var glow=document.getElementById("cursorGlow");
+if(glow&&!reduced&&window.matchMedia("(pointer: fine)").matches){
+  document.addEventListener("pointermove",function(e){glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px";},{passive:true});
+}else if(glow){glow.style.display="none";}
+
+/* reveal */
+if("IntersectionObserver" in window&&!reduced){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});},{threshold:.1});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+}else{document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in");});}
+
+
+/* ---------- HOME quiz ---------- */
+var quizBox=document.getElementById("quizBox");
+var quiz=[
+ {q:"What's your biggest bottleneck right now?",hint:"Be honest — this decides everything.",opts:[
+   {t:"I apply and hear nothing back",s:"dev"},
+   {t:"My work exists, but there's no good link to share",s:"portfolio"},
+   {t:"I don't post because I don't know what works",s:"dev"},
+   {t:"People ask for my portfolio and I send a PDF",s:"portfolio"}]},
+ {q:"How soon do you need a win?",hint:"Timeline changes the prescription.",opts:[
+   {t:"This month — applications are live",s:"portfolio"},
+   {t:"This semester — I'm building momentum",s:"dev"},
+   {t:"ASAP — a recruiter/founder asked for my link",s:"portfolio"},
+   {t:"Steadily — I want a weekly system",s:"dev"}]},
+ {q:"What would you rather invest?",hint:"Both are priced for students. Pick your style.",opts:[
+   {t:"₹499/month to learn the patterns myself",s:"dev"},
+   {t:"From ₹7,999 once, done-for-me",s:"portfolio"},
+   {t:"Time — I'll do the weekly action plans",s:"dev"},
+   {t:"Money — just build it properly for me",s:"portfolio"}]}
+];
+var qStep=0,qScore={dev:0,portfolio:0};
+function renderQuiz(){
+  if(qStep>=quiz.length){renderQuizResult();return;}
+  var item=quiz[qStep],bars="";
+  for(var i=0;i<quiz.length;i++)bars+='<i class="'+(i<=qStep?"on":"")+'"></i>';
+  quizBox.innerHTML='<div class="quiz-progress" aria-hidden="true">'+bars+'</div>'+
+    '<p class="eyebrow">Question '+(qStep+1)+' / '+quiz.length+'</p>'+
+    '<h3 class="quiz-q" style="margin-top:10px">'+esc(item.q)+'</h3>'+
+    '<p class="quiz-hint">'+esc(item.hint)+'</p>'+
+    '<div class="quiz-opts">'+item.opts.map(function(o,i){
+      return '<button type="button" class="quiz-opt" data-i="'+i+'"><span>'+esc(o.t)+'</span><span class="arr">→</span></button>';
+    }).join("")+"</div>";
+  quizBox.querySelectorAll(".quiz-opt").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      qScore[item.opts[parseInt(btn.getAttribute("data-i"),10)].s]++;
+      qStep++;renderQuiz();
+    });
+  });
+}
+function renderQuizResult(){
+  var dev=qScore.dev>=qScore.portfolio;
+  var bars="";for(var i=0;i<quiz.length;i++)bars+='<i class="on"></i>';
+  quizBox.innerHTML='<div class="quiz-progress" aria-hidden="true">'+bars+'</div>'+
+   '<div class="quiz-result"><p class="eyebrow">Your door</p>'+
+   (dev
+    ? '<h3 style="margin-top:10px">Start with Dev Breakdowns.</h3><p>Your bottleneck is <strong style="color:var(--text)">signal, not surface</strong> — you need to see what actually gets students replies, then copy it weekly. Join the founding waitlist free, read Issue #001, and run the 7-day plan. The portfolio can come once your outreach starts working.</p><div class="row"><a class="btn" href="#dev-breakdowns">Open Dev Breakdowns — ₹499/mo →</a><a class="btn btn-ghost" href="#portfolio-service">Or see Portfolio Service</a></div>'
+    : '<h3 style="margin-top:10px">Start with the Portfolio Service.</h3><p>Your bottleneck is <strong style="color:var(--text)">the link itself</strong> — your work deserves a page that sells it in 30 seconds. Estimate your build in two minutes and get a fixed quote in writing. Add Dev Breakdowns later to learn how to drive people to it.</p><div class="row"><a class="btn" href="#portfolio-service">Open Portfolio Service — from ₹7,999 →</a><a class="btn btn-ghost" href="#dev-breakdowns">Or see Dev Breakdowns</a></div>')+
+   '<button type="button" class="quiz-restart" id="quizRestart">↺ Retake the quiz</button></div>';
+  document.getElementById("quizRestart").addEventListener("click",function(){qStep=0;qScore={dev:0,portfolio:0};renderQuiz();});
+}
+if(quizBox)renderQuiz();
+
+/* ---------- DEV: anatomy tabs ---------- */
+document.querySelectorAll("#view-dev-breakdowns .tab").forEach(function(tab){
+  tab.addEventListener("click",function(){
+    document.querySelectorAll("#view-dev-breakdowns .tab").forEach(function(t){t.classList.remove("active");t.setAttribute("aria-selected","false");});
+    document.querySelectorAll("#view-dev-breakdowns .tab-panel").forEach(function(p){p.classList.remove("active");});
+    tab.classList.add("active");tab.setAttribute("aria-selected","true");
+    var panel=document.querySelector('[data-panel="'+tab.getAttribute("data-tab")+'"]');
+    if(panel)panel.classList.add("active");
+  });
+});
+
+/* ---------- DEV: 7-day plan ---------- */
+var plan=[
+ ["Pick your targets","List 20 founders/teams you'd genuinely want to intern with. Note one specific thing each has shipped."],
+ ["Write 10 personalised messages","Use the structure: their work → your observation → your proof. Quality over copy-paste."],
+ ["Send batch one + post publicly","Send the 10. Then post what you're building this week — visibility compounds outreach."],
+ ["Follow the silence rule","No replies yet? Don't nudge. Start scoping a small build relevant to your top target."],
+ ["Build night","Ship the smallest impressive version. Live link, clean README, 60-second demo if you can."],
+ ["Send the one-liner","Proof + one line. Then send 10 more personalised messages to the next batch."],
+ ["Review & repeat","What got replies? Double down. Plan next week's target list using the same pattern."]
+];
+var planEl=document.getElementById("planDays"),planDone=0;
+if(planEl){
+  planEl.innerHTML=plan.map(function(d,i){
+    return '<button type="button" class="day" aria-pressed="false" data-i="'+i+'"><span class="dn">DAY '+(i+1)+'</span><span><b>'+esc(d[0])+'</b><span>'+esc(d[1])+'</span></span><span class="state">Tap when done</span></button>';
+  }).join("");
+  planEl.querySelectorAll(".day").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var done=btn.classList.toggle("done");
+      btn.setAttribute("aria-pressed",done?"true":"false");
+      btn.querySelector(".state").textContent=done?"Done ✓":"Tap when done";
+      planDone+=done?1:-1;
+      document.getElementById("planCount").textContent=planDone;
+      document.getElementById("planBar").style.width=(planDone/7*100)+"%";
+    });
+  });
+}
+var dl=document.getElementById("d-downloadChecklist");
+if(dl)dl.addEventListener("click",function(){
+  var text="DEV BREAKDOWNS #001 — COPY-THIS 7-DAY PLAN\nProof beats follow-up (Ninad Naik pattern) · by Karan OCH — ohiocodehunter.com\n================================================\n\n"+
+    plan.map(function(d,i){return "DAY "+(i+1)+" — "+d[0]+"\n"+d[1]+"\n";}).join("\n")+
+    "\n------------------------------------------------\nWant a plan like this every week, with templates?\nJoin the Dev Breakdowns founding waitlist (₹499/month at launch).\n";
+  var blob=new Blob([text],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="dev-breakdowns-001-7-day-plan.txt";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},2000);
+});
+
+/* ---------- DEV: library ---------- */
+var library=[
+ {cat:"internship",label:"Internship win",title:"The project post that turned into interview calls",desc:"How one student framed a side project as proof of work — hook, screenshots, and the follow-up DMs that converted.",meta:"Template + script"},
+ {cat:"linkedin",label:"LinkedIn growth",title:"Anatomy of a build-in-public post that travelled",desc:"Why this format gets saved and shared by other devs, and the 4-line structure you can reuse for any project.",meta:"Hook bank inside"},
+ {cat:"projects",label:"Projects & portfolio",title:"Portfolio teardown: from coursework list to hire-me page",desc:"Section by section: what to cut, what to move up, and the one-line project descriptions recruiters skim for.",meta:"Checklist included"},
+ {cat:"internship",label:"Internship win",title:"The referral ask that didn't sound desperate",desc:"Timing, wording, and the proof attached — a fill-in-the-blank message modelled on one that got a yes.",meta:"Copy-paste script"},
+ {cat:"linkedin",label:"LinkedIn growth",title:"Commenting your way into a niche (30 min/day)",desc:"The comment strategy students use to get noticed by founders and hiring managers before they ever post.",meta:"Daily routine"},
+ {cat:"projects",label:"Projects & portfolio",title:"Picking a project that's actually hire-worthy",desc:"How to scope a MERN project that shows real skills in two weekends — and present it like production work.",meta:"Build plan inside"}
+];
+var libList=document.getElementById("d-libList");
+function renderLib(filter){
+  if(!libList)return;
+  libList.innerHTML=library.map(function(item,i){return {item:item,i:i};})
+    .filter(function(x){return filter==="all"||x.item.cat===filter;})
+    .map(function(x){
+      return '<article class="lib-row"><span class="no">DB-'+String(x.i+2).padStart(3,"0")+'</span>'+
+      '<div><span class="cat">'+esc(x.item.label)+'</span><h3>'+esc(x.item.title)+'</h3><p>'+esc(x.item.desc)+'</p></div>'+
+      '<div class="meta">'+esc(x.item.meta)+'<br><span class="lock">🔒 Founding library</span></div></article>';
+    }).join("");
+}
+renderLib("all");
+document.querySelectorAll(".lib-filter").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    document.querySelectorAll(".lib-filter").forEach(function(b){b.classList.remove("active");});
+    btn.classList.add("active");renderLib(btn.getAttribute("data-filter"));
+  });
+});
+
+/* ---------- FAQs ---------- */
+function renderFaq(elId,faqs){
+  var el=document.getElementById(elId);if(!el)return;
+  el.innerHTML=faqs.map(function(f){
+    return '<div class="faq"><button type="button" aria-expanded="false"><span>'+esc(f[0])+'</span><span class="chev">+</span></button><div class="answer"><p>'+f[1]+'</p></div></div>';
+  }).join("");
+  el.querySelectorAll(".faq > button").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var item=btn.parentElement,answer=item.querySelector(".answer"),open=item.classList.toggle("open");
+      btn.setAttribute("aria-expanded",open?"true":"false");
+      answer.style.maxHeight=open?answer.scrollHeight+"px":"0px";
+    });
+  });
+}
+renderFaq("d-faqList",[
+ ["Is Dev Breakdowns live yet?","Issue #001 is published and readable on this page. The paid library is being validated first — that's why there's a waitlist, not a checkout. Joining is free, and waitlist members get first access at the founding price."],
+ ["Wait — you don't have an internship yet. Why should I listen?","Correct, I don't — yet. I'm Karan, a 3rd-year B.Tech CS student and MERN developer, and Dev Breakdowns is research, not guru teaching. Every week I study one student developer who did land an internship — their posts, portfolio, projects and timeline — and break down what worked, with sources. I'm applying the same patterns to my own journey in public. You're paying for saved research time, patterns and templates, not for my result. My proof of building is pulseFitX, KenOS, XORA, Cara and ohiocodehunter.com."],
+ ["How much will it cost?","The founding price is ₹499/month (about ₹17/day), locked in for waitlist members for as long as they stay subscribed. The public price will be higher after the founding cohort. No payment is taken today."],
+ ["What exactly do I get each month?","Four breakdowns — one per week — of student developers who got internships, grew on LinkedIn, or built hire-worthy projects. Each includes the story, the pattern, honest caveats, a 7-day action plan and fill-in-the-blank templates, plus access to the full past library."],
+ ["Who is this for?","Students and early-career developers — especially in India — who can code but feel invisible: no replies, no referrals, no interview calls. If you're preparing for placements or internship season, this is built for you."],
+ ["Will this guarantee me an internship?","No — never. Be wary of anyone who promises that, especially someone still chasing their own first internship. What you get is researched patterns that worked for students like us, with sources and templates to act on them faster. The work — and the outcome — is still yours."],
+ ["How do I actually join right now?","Fill in the waitlist form above. Signups are being connected to a form provider, so for now the form prepares your details to send via ohiocodehunter.com in one tap — that way your spot is genuinely recorded, not lost in a fake form."]
+]);
+renderFaq("p-faqList",[
+ ["What do you need from me to start?","Your name, what you do, your best projects or work samples, and your links (resume, GitHub, LinkedIn, socials). If your content isn't polished yet, send what you have — shaping it is part of the build."],
+ ["Is ₹7,999 the final price?","It's the starting price for the base build (home, projects, about, contact, links wired in). Extras like a blog or music page add the amounts shown in the estimator. Your fixed quote is confirmed in writing before work begins — you approve it first, and it doesn't creep up mid-build."],
+ ["What about a domain and hosting?","Those are separate from the build fee and depend on what you choose (a custom domain usually costs a few hundred rupees a year). I'll explain your options in the quote and help you set it up — the accounts stay in your name."],
+ ["Can I update the site myself later?","Yes. At launch I'll show you how the site is put together and how to swap in new projects and links. If you'd rather I handle updates, we can agree that separately."],
+ ["Will this guarantee me an internship or clients?","No — and be wary of anyone who promises that. A good portfolio makes your work easy to see and easy to share, so the effort you've already put in actually gets noticed. The rest is your work, presented properly."],
+ ["Who builds my site?","Me — Karan OCH, a 3rd-year B.Tech CS student and full-stack MERN developer. You're hiring the person whose portfolio you just looked at, not an agency that hands you off to someone else."]
+]);
+
+/* ---------- DEV: waitlist forms (honest static capture) ---------- */
+document.querySelectorAll(".waitlist-form").forEach(function(form){
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=form.querySelector('[name="name"]').value.trim();
+    var email=form.querySelector('[name="email"]').value.trim();
+    var goal=form.querySelector('[name="goal"]').value;
+    var msg=form.querySelector(".form-msg");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+      msg.className="form-msg show err";
+      msg.textContent="Please enter a valid email address so we can reach you when doors open.";
+      form.querySelector('[name="email"]').focus();return;
+    }
+    var summary="Dev Breakdowns — founding waitlist\nName: "+(name||"(not given)")+"\nEmail: "+email+"\nGoal: "+goal+"\nFounding price: ₹499/month";
+    msg.className="form-msg show ok";
+    msg.innerHTML="<strong>Almost in"+(name?", "+esc(name.split(" ")[0]):"")+"!</strong> This page can't store signups by itself yet, so send these details to lock your founding seat:"+
+      "<code>"+esc(summary)+"</code>"+
+      '<div class="row"><button type="button" class="btn btn-ghost copy-btn">Copy my details</button>'+
+      '<a class="btn" href="https://ohiocodehunter.com" target="_blank" rel="noopener">Send via ohiocodehunter.com →</a></div>';
+    var copyBtn=msg.querySelector(".copy-btn");
+    copyBtn.addEventListener("click",function(){copyText(summary,function(){copyBtn.textContent="Copied ✓";},function(){copyBtn.textContent="Select & copy above";});});
+    msg.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
+  });
+});
+function copyText(text,done,fail){
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(err){if(fail)fail();}
+    ta.remove();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(fallback);}
+  else fallback();
+}
+
+/* ---------- PORTFOLIO: live mock ---------- */
+var mock=document.getElementById("p-mock"),mockName=document.getElementById("p-mockName"),
+    mockUrl=document.getElementById("p-mockUrl"),mockRole=document.getElementById("p-mockRole"),
+    previewName=document.getElementById("p-previewName"),briefName=document.getElementById("p-f-name");
+function syncMockName(v){
+  var name=(v||"").trim();
+  mockName.textContent=name||"Your Name";
+  var slug=name.toLowerCase().replace(/[^a-z0-9]+/g,"")||"yourname";
+  mockUrl.textContent=slug+".dev";
+}
+if(previewName)previewName.addEventListener("input",function(){
+  syncMockName(previewName.value);
+  if(briefName&&briefName.value!==previewName.value){briefName.value=previewName.value;renderBrief();}
+});
+document.querySelectorAll(".theme-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    document.querySelectorAll(".theme-btn").forEach(function(b){b.setAttribute("aria-pressed","false");});
+    btn.setAttribute("aria-pressed","true");
+    if(mock)mock.setAttribute("data-theme",btn.getAttribute("data-theme"));
+  });
+});
+
+/* ---------- PORTFOLIO: before/after ---------- */
+var baBox=document.getElementById("baBox"),baRange=document.getElementById("baRange");
+if(baBox&&baRange){
+  function setBA(){baBox.style.setProperty("--split",baRange.value+"%");}
+  baRange.addEventListener("input",setBA);setBA();
+}
+
+/* ---------- PORTFOLIO: estimator + brief ---------- */
+var BASE=7999;
+var goalEl=document.getElementById("p-f-goal"),linksEl=document.getElementById("p-f-links"),
+    timelineEl=document.getElementById("p-f-timeline"),notesEl=document.getElementById("p-f-notes"),
+    preview=document.getElementById("p-preview"),estRange=document.getElementById("p-estRange"),
+    estBreak=document.getElementById("p-estBreakdown");
+function pressed(containerId){
+  var out=[];
+  document.querySelectorAll("#"+containerId+" .chip-btn").forEach(function(c){
+    if(c.getAttribute("aria-pressed")==="true")out.push(c);
+  });
+  return out;
+}
+function estimate(){
+  var extras=pressed("p-chips-sections").filter(function(c){return parseInt(c.getAttribute("data-price"),10)>0;});
+  var extrasTotal=extras.reduce(function(s,c){return s+parseInt(c.getAttribute("data-price"),10);},0);
+  var rush=0;
+  if(timelineEl&&timelineEl.selectedOptions.length)rush=parseInt(timelineEl.selectedOptions[0].getAttribute("data-rush")||"0",10);
+  var low=BASE+extrasTotal+rush;
+  var high=Math.round(low*1.25/1000)*1000-1;
+  if(high<=low)high=low+2000;
+  return {low:low,high:high,extras:extras,extrasTotal:extrasTotal,rush:rush};
+}
+function renderBrief(){
+  if(!preview)return;
+  var est=estimate();
+  if(estRange)estRange.textContent=inr(est.low)+" – "+inr(est.high);
+  if(estBreak){
+    var rows='<div><span>Base build</span><b>'+inr(BASE)+'</b></div>';
+    est.extras.forEach(function(c){rows+='<div><span>'+esc(c.getAttribute("data-value"))+'</span><b>+'+inr(parseInt(c.getAttribute("data-price"),10))+'</b></div>';});
+    if(est.rush>0)rows+='<div><span>Priority timeline</span><b>+'+inr(est.rush)+'</b></div>';
+    rows+='<div><span>Indicative range</span><b>'+inr(est.low)+' – '+inr(est.high)+'</b></div>';
+    estBreak.innerHTML=rows;
+  }
+  var name=briefName?briefName.value.trim():"";
+  var roleChip=pressed("p-chips-role")[0];
+  var role=roleChip?roleChip.getAttribute("data-value"):"Student applying for internships/jobs";
+  var sections=pressed("p-chips-sections").map(function(c){return c.getAttribute("data-value");});
+  var lines=["Hi Karan, I want a portfolio website.","",
+    "Name: "+(name||"(your name)"),
+    "I am a: "+role,
+    "Goal: "+((goalEl&&goalEl.value.trim())||"(what the site should do for you)"),
+    "Sections I want: "+(sections.length?sections.join(", "):"(tap sections on the page)")];
+  if(linksEl&&linksEl.value.trim())lines.push("My links: "+linksEl.value.trim());
+  lines.push("Needed live: "+(timelineEl?timelineEl.value:"No fixed deadline"));
+  lines.push("Estimate shown on site: "+inr(est.low)+" – "+inr(est.high)+" (base from ₹7,999) — please send a fixed quote.");
+  if(notesEl&&notesEl.value.trim())lines.push("Notes: "+notesEl.value.trim());
+  lines.push("","Please reply with scope, price, and timeline. Thanks!");
+  preview.textContent=lines.join("\n");
+}
+document.querySelectorAll("#p-chips-role .chip-btn").forEach(function(chip){
+  chip.addEventListener("click",function(){
+    document.querySelectorAll("#p-chips-role .chip-btn").forEach(function(c){c.setAttribute("aria-pressed","false");});
+    chip.setAttribute("aria-pressed","true");
+    if(mockRole)mockRole.textContent=chip.getAttribute("data-role-label");
+    renderBrief();
+  });
+});
+document.querySelectorAll("#p-chips-sections .chip-btn").forEach(function(chip){
+  chip.addEventListener("click",function(){
+    chip.setAttribute("aria-pressed",chip.getAttribute("aria-pressed")==="true"?"false":"true");
+    renderBrief();
+  });
+});
+[briefName,goalEl,linksEl,notesEl].forEach(function(el){if(el)el.addEventListener("input",renderBrief);});
+if(briefName)briefName.addEventListener("input",function(){
+  if(previewName&&previewName.value!==briefName.value)previewName.value=briefName.value;
+  syncMockName(briefName.value);
+});
+if(timelineEl)timelineEl.addEventListener("change",renderBrief);
+var pCopy=document.getElementById("p-copyBtn"),pCopied=document.getElementById("p-copiedMsg");
+if(pCopy)pCopy.addEventListener("click",function(){
+  copyText(preview.textContent,function(){
+    pCopy.textContent="Copied ✓";
+    if(pCopied)pCopied.textContent="Message copied — now send it via ohiocodehunter.com and I'll reply with your fixed quote.";
+    setTimeout(function(){pCopy.textContent="Copy message";},2600);
+  },function(){if(pCopied)pCopied.textContent="Copy didn't work here — select the message text and copy it manually.";});
+});
+renderBrief();
+
+/* ---------- router ---------- */
+var routes={"#home":"view-home","#dev-breakdowns":"view-dev-breakdowns","#portfolio-service":"view-portfolio-service"};
+var titles={"view-home":"Karan OCH — Dev Breakdowns & Portfolio Service",
+"view-dev-breakdowns":"Dev Breakdowns — Karan OCH",
+"view-portfolio-service":"Portfolio Service — Karan OCH"};
+var pendingScroll=null,firstRoute=true;
+function route(){
+  var id=routes[location.hash]||"view-home";
+  document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v.id===id);});
+  document.querySelectorAll("[data-nav]").forEach(function(a){
+    if("view-"+a.getAttribute("data-nav")===id)a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
+  document.title=titles[id]||titles["view-home"];
+  if(pendingScroll){
+    var target=document.getElementById(pendingScroll);pendingScroll=null;
+    if(target){setTimeout(function(){target.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});},30);return;}
+  }
+  if(!firstRoute)window.scrollTo(0,0);
+  firstRoute=false;
+}
+window.addEventListener("hashchange",route);
+document.addEventListener("click",function(e){
+  var a=e.target.closest?e.target.closest("[data-scroll]"):null;
+  if(!a)return;
+  var dest=a.getAttribute("data-scroll");
+  var hash=a.getAttribute("href");
+  if(location.hash===hash||(!location.hash&&hash==="#home")){
+    e.preventDefault();
+    var target=document.getElementById(dest);
+    if(target)target.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+  }else{pendingScroll=dest;}
+});
+route();
+})();
+</script>
+</body>
+</html>
