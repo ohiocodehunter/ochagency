@@ -56,27 +56,31 @@ app.get('/api/ping', (_req, res) => {
 
 // Auth routes (verify admin credentials without needing DB first)
 app.post('/api/auth/login', async (req, res) => {
-  const { email = '', password = '' } = req.body || {};
-  const admin = getAdminCredentials();
+  try {
+    const { email = '', password = '' } = req.body || {};
+    const admin = getAdminCredentials();
 
-  if (
-    String(email).trim().toLowerCase() !== admin.email.toLowerCase() ||
-    String(password) !== admin.password
-  ) {
-    return res.status(401).json({ error: 'Invalid admin email or password.' });
+    if (
+      String(email).trim().toLowerCase() !== admin.email.toLowerCase() ||
+      String(password) !== admin.password
+    ) {
+      return res.status(401).json({ error: 'Invalid admin email or password.' });
+    }
+
+    const token = jwt.sign(
+      { email: admin.email, role: 'admin' },
+      getJwtSecret(),
+      { expiresIn: '7d' }
+    );
+
+    res.json({
+      ok: true,
+      token,
+      admin: { email: admin.email },
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
-
-  const token = jwt.sign(
-    { email: admin.email, role: 'admin' },
-    getJwtSecret(),
-    { expiresIn: '7d' }
-  );
-
-  res.json({
-    ok: true,
-    token,
-    admin: { email: admin.email },
-  });
 });
 
 app.get('/api/auth/me', requireAdmin, (req, res) => {

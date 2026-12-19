@@ -3,8 +3,6 @@ import path from 'node:path';
 import dotenv from 'dotenv';
 import jwt from 'jsonwebtoken';
 
-const FALLBACK_SECRET = 'dev-only-karan-och-jwt-secret-change-in-prod';
-
 function refreshLocalEnv() {
   const envPath = path.resolve(process.cwd(), '.env');
   if (fs.existsSync(envPath)) {
@@ -14,15 +12,21 @@ function refreshLocalEnv() {
 
 export function getJwtSecret() {
   refreshLocalEnv();
-  return process.env.JWT_SECRET || FALLBACK_SECRET;
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error('JWT_SECRET is not configured in environment variables.');
+  }
+  return secret;
 }
 
 export function getAdminCredentials() {
   refreshLocalEnv();
-  return {
-    email: process.env.ADMIN_EMAIL || 'admin@karan-och.dev',
-    password: process.env.ADMIN_PASSWORD || 'karan1234',
-  };
+  const email = process.env.ADMIN_EMAIL;
+  const password = process.env.ADMIN_PASSWORD;
+  if (!email || !password) {
+    throw new Error('ADMIN_EMAIL and ADMIN_PASSWORD must be configured in environment variables.');
+  }
+  return { email, password };
 }
 
 /**
@@ -43,7 +47,10 @@ export function requireAdmin(req, res, next) {
     }
     req.admin = payload;
     next();
-  } catch {
+  } catch (err) {
+    if (err.message?.includes('not configured')) {
+      return res.status(500).json({ error: err.message });
+    }
     return res.status(401).json({ error: 'Session expired or invalid. Please log in again.' });
   }
 }
