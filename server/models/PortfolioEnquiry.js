@@ -4,6 +4,7 @@ const portfolioEnquirySchema = new mongoose.Schema(
   {
     name: { type: String, trim: true, default: '' },
     email: { type: String, trim: true, lowercase: true, default: '' },
+    phone: { type: String, trim: true, default: '' },
     role: { type: String, default: 'Student applying for internships/jobs' },
     goal: { type: String, default: '' },
     selectedSections: { type: [String], default: [] },

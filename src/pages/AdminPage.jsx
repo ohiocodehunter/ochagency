@@ -82,7 +82,7 @@ export function AdminPage({ defaultMode = 'superadmin' }) {
     try {
       const res = await apiRequest('/api/auth/login', {
         method: 'POST',
-        body: JSON.stringify({ email: email.trim(), password }),
+        body: JSON.stringify({ email: email.trim(), password, mode: loginMode }),
       });
       saveAdminToken(res.token);
       setPassword('');
@@ -390,7 +390,7 @@ export function AdminPage({ defaultMode = 'superadmin' }) {
           ['Dev Breakdowns', isSuperAdmin || perms.manageBreakdowns ? breakdowns.length : '—', 'In MongoDB'],
           ['Showcase Projects', isSuperAdmin || perms.manageProjects ? projects.length : '—', 'On Portfolio page'],
           ['Waitlist Signups', isSuperAdmin || perms.viewLeads ? waitlist.length : '—', 'Founding leads'],
-          ['Portfolio Briefs', isSuperAdmin || perms.viewLeads ? enquiries.length : '—', 'Client enquiries'],
+          ['Portfolio Bookings', isSuperAdmin || perms.viewLeads ? enquiries.length : '—', 'Booked clients'],
         ].map(([label, val, sub]) => (
           <div
             key={label}

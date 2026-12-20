@@ -76,12 +76,20 @@ app.post('/api/auth/login', async (req, res) => {
       });
     }
 
-    const { email = '', password = '' } = req.body || {};
+    const { email = '', password = '', mode = '' } = req.body || {};
     const cleanEmail = String(email).trim().toLowerCase();
     const rawPassword = String(password);
     const admin = getAdminCredentials();
 
+    if (mode === 'subadmin' && !admin.subAdminPassword) {
+      return res.status(500).json({
+        error:
+          'SUB_ADMIN_PASSWORD is not configured on the server. Add it in .env or Netlify Environment Variables and redeploy.',
+      });
+    }
+
     const isSuperAdmin =
+      mode !== 'subadmin' &&
       cleanEmail === admin.email.toLowerCase() &&
       rawPassword === admin.password;
 
@@ -244,6 +252,7 @@ app.post('/api/enquiries', async (req, res) => {
     const {
       name = '',
       email = '',
+      phone = '',
       role = '',
       goal = '',
       selectedSections = [],
@@ -255,15 +264,32 @@ app.post('/api/enquiries', async (req, res) => {
       generatedMessage = '',
     } = req.body || {};
 
-    if (!String(name).trim() && !String(email).trim() && !String(goal).trim()) {
+    const cleanName = String(name).trim();
+    const cleanEmail = String(email).trim().toLowerCase();
+    const cleanPhone = String(phone).trim();
+
+    if (!cleanName) {
       return res.status(400).json({
-        error: 'Please add at least your name, email, or goal before saving your brief.',
+        error: 'Please enter your name to book your portfolio.',
+      });
+    }
+
+    if (!cleanEmail && !cleanPhone) {
+      return res.status(400).json({
+        error: 'Please enter your email or WhatsApp/phone number so Karan can send your quote.',
+      });
+    }
+
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+      return res.status(400).json({
+        error: 'Please enter a valid email address.',
       });
     }
 
     const enquiry = await PortfolioEnquiry.create({
-      name: String(name).trim(),
-      email: String(email).trim().toLowerCase(),
+      name: cleanName,
+      email: cleanEmail,
+      phone: cleanPhone,
       role: String(role),
       goal: String(goal).trim(),
       selectedSections: Array.isArray(selectedSections) ? selectedSections : [],
@@ -278,7 +304,7 @@ app.post('/api/enquiries', async (req, res) => {
     res.status(201).json({
       ok: true,
       enquiry,
-      message: 'Your portfolio brief has been saved. Karan will review and reply with a fixed quote.',
+      message: 'Your portfolio booking has been saved. Karan will review and reply with a fixed quote.',
     });
   } catch (err) {
     res.status(500).json({ error: err.message });

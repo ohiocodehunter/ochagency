@@ -33,7 +33,7 @@ export function Layout() {
       <CursorGlow />
       <Toaster
         theme="dark"
-        position="bottom-right"
+        position="top-right"
         toastOptions={{
           style: {
             background: '#141118',

@@ -17,6 +17,7 @@ export function PortfolioServicePage() {
   // Mock preview state
   const [nameInput, setNameInput] = useState('');
   const [emailInput, setEmailInput] = useState('');
+  const [phoneInput, setPhoneInput] = useState('');
   const [mockTheme, setMockTheme] = useState('crimson');
   const [baSplit, setBaSplit] = useState(50);
 
@@ -33,6 +34,7 @@ export function PortfolioServicePage() {
   const [notesInput, setNotesInput] = useState('');
   const [copied, setCopied] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [briefError, setBriefError] = useState('');
   const [submittedEnquiry, setSubmittedEnquiry] = useState(null);
 
   // Sync default selected sections when portfolioService loads
@@ -84,6 +86,7 @@ export function PortfolioServicePage() {
       '',
       `Name: ${nameInput.trim() || '(your name)'}`,
       ...(emailInput.trim() ? [`Email: ${emailInput.trim()}`] : []),
+      ...(phoneInput.trim() ? [`WhatsApp / Phone: ${phoneInput.trim()}`] : []),
       `I am a: ${activeRole.value}`,
       `Goal: ${goalInput.trim() || '(what the site should do for you)'}`,
       `Sections I want: ${selectedNames.length ? selectedNames.join(', ') : '(tap sections on the page)'}`,
@@ -96,7 +99,7 @@ export function PortfolioServicePage() {
     if (notesInput.trim()) lines.push(`Notes: ${notesInput.trim()}`);
     lines.push('', 'Please reply with scope, price, and timeline. Thanks!');
     return lines.join('\n');
-  }, [nameInput, emailInput, activeRole, goalInput, selectedNames, linksInput, activeTimeline, estimate, basePrice, notesInput]);
+  }, [nameInput, emailInput, phoneInput, activeRole, goalInput, selectedNames, linksInput, activeTimeline, estimate, basePrice, notesInput]);
 
   const slugName =
     nameInput
@@ -120,9 +123,17 @@ export function PortfolioServicePage() {
     toast.success(`Brief copied — paste it in your ${platform} DM!`);
   };
 
-  const scrollTo = (id) => {
+  const scrollTo = (id, focusId) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (focusId) {
+        setTimeout(() => {
+          const input = document.getElementById(focusId);
+          if (input) input.focus({ preventScroll: true });
+        }, 420);
+      }
+    }
   };
 
   const handleCopy = async () => {
@@ -137,9 +148,34 @@ export function PortfolioServicePage() {
   };
 
   const handleSaveBrief = async (e) => {
-    e.preventDefault();
-    if (!nameInput.trim() && !emailInput.trim() && !goalInput.trim()) {
-      toast.error('Please enter your name, email, or goal before submitting.');
+    if (e?.preventDefault) e.preventDefault();
+    setBriefError('');
+
+    const cleanName = nameInput.trim();
+    const cleanEmail = emailInput.trim();
+    const cleanPhone = phoneInput.trim();
+
+    if (!cleanName) {
+      const msg = 'Please enter your name to book your portfolio.';
+      setBriefError(msg);
+      toast.error(msg);
+      document.getElementById('p-f-name')?.focus();
+      return;
+    }
+
+    if (!cleanEmail && !cleanPhone) {
+      const msg = 'Please enter your email or WhatsApp/phone number so Karan can reply with your quote.';
+      setBriefError(msg);
+      toast.error(msg);
+      document.getElementById('p-f-email')?.focus();
+      return;
+    }
+
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+      const msg = 'Please enter a valid email address.';
+      setBriefError(msg);
+      toast.error(msg);
+      document.getElementById('p-f-email')?.focus();
       return;
     }
 
@@ -148,8 +184,9 @@ export function PortfolioServicePage() {
       const res = await apiRequest('/api/enquiries', {
         method: 'POST',
         body: JSON.stringify({
-          name: nameInput.trim(),
-          email: emailInput.trim(),
+          name: cleanName,
+          email: cleanEmail,
+          phone: cleanPhone,
           role: activeRole.value,
           goal: goalInput.trim(),
           selectedSections: selectedNames,
@@ -162,9 +199,11 @@ export function PortfolioServicePage() {
         }),
       });
       setSubmittedEnquiry(res.enquiry);
-      toast.success('Brief saved! Karan will reply with a fixed quote.');
+      toast.success('Portfolio booking saved! Karan will reply with your fixed quote.');
     } catch (err) {
-      toast.error(err.message || 'Could not submit brief right now.');
+      const msg = err.message || 'Could not submit booking right now.';
+      setBriefError(msg);
+      toast.error(msg);
     } finally {
       setSubmitting(false);
     }
@@ -728,7 +767,7 @@ export function PortfolioServicePage() {
                       htmlFor="p-f-name"
                       className="font-mono-och mb-1.5 block text-[0.7rem] font-bold tracking-[0.14em] text-[var(--dim)] uppercase"
                     >
-                      Your name
+                      Your name *
                     </label>
                     <input
                       id="p-f-name"
@@ -744,7 +783,7 @@ export function PortfolioServicePage() {
                       htmlFor="p-f-email"
                       className="font-mono-och mb-1.5 block text-[0.7rem] font-bold tracking-[0.14em] text-[var(--dim)] uppercase"
                     >
-                      Your email (for quote reply)
+                      Your email *
                     </label>
                     <input
                       id="p-f-email"
@@ -755,6 +794,23 @@ export function PortfolioServicePage() {
                       className="min-h-[52px] w-full rounded-[10px] border border-[var(--line2)] bg-[#0b0a0f] px-4 py-3 text-[var(--text)] outline-none placeholder:text-[#5c5563] focus:border-[var(--red2)] focus:ring-3 focus:ring-[rgba(232,38,61,0.22)]"
                     />
                   </div>
+                </div>
+
+                <div className="mb-4">
+                  <label
+                    htmlFor="p-f-phone"
+                    className="font-mono-och mb-1.5 block text-[0.7rem] font-bold tracking-[0.14em] text-[var(--dim)] uppercase"
+                  >
+                    WhatsApp / Phone <span className="font-sans normal-case">(optional if email given)</span>
+                  </label>
+                  <input
+                    id="p-f-phone"
+                    type="tel"
+                    value={phoneInput}
+                    onChange={(e) => setPhoneInput(e.target.value)}
+                    placeholder="e.g. +91 98765 43210"
+                    className="min-h-[52px] w-full rounded-[10px] border border-[var(--line2)] bg-[#0b0a0f] px-4 py-3 text-[var(--text)] outline-none placeholder:text-[#5c5563] focus:border-[var(--red2)] focus:ring-3 focus:ring-[rgba(232,38,61,0.22)]"
+                  />
                 </div>
 
                 <fieldset className="m-0 mb-5 border-0 p-0">
@@ -877,7 +933,7 @@ export function PortfolioServicePage() {
                   </select>
                 </div>
 
-                <div>
+                <div className="mb-5">
                   <label
                     htmlFor="p-f-notes"
                     className="font-mono-och mb-1.5 block text-[0.7rem] font-bold tracking-[0.14em] text-[var(--dim)] uppercase"
@@ -893,6 +949,24 @@ export function PortfolioServicePage() {
                     className="w-full rounded-[10px] border border-[var(--line2)] bg-[#0b0a0f] px-4 py-3 text-[var(--text)] outline-none placeholder:text-[#5c5563] focus:border-[var(--red2)] focus:ring-3 focus:ring-[rgba(232,38,61,0.22)]"
                   />
                 </div>
+
+                {briefError && (
+                  <div
+                    role="alert"
+                    className="mb-4 rounded-[10px] border border-[rgba(255,70,94,0.45)] bg-[var(--red-soft)] p-3.5 text-sm text-[#ffc2ca]"
+                  >
+                    {briefError}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="inline-flex min-h-[54px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--red)] px-6 py-3.5 font-extrabold text-white transition hover:bg-[var(--red2)] disabled:opacity-60"
+                >
+                  <Send className="h-4 w-4" />
+                  {submitting ? 'Booking your portfolio...' : 'Book my portfolio →'}
+                </button>
               </form>
             </Reveal>
 
@@ -960,7 +1034,7 @@ export function PortfolioServicePage() {
                     className="inline-flex min-h-[52px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--red)] px-5 py-3 font-extrabold text-white transition hover:bg-[var(--red2)] disabled:opacity-60"
                   >
                     <Send className="h-4 w-4" />
-                    {submitting ? 'Sending brief...' : 'Submit brief directly'}
+                    {submitting ? 'Booking...' : 'Book my portfolio →'}
                   </button>
                   <button
                     type="button"
@@ -971,6 +1045,15 @@ export function PortfolioServicePage() {
                     {copied ? 'Copied ✓' : 'Copy message'}
                   </button>
                 </div>
+
+                {briefError && (
+                  <div
+                    role="alert"
+                    className="mt-4 rounded-[10px] border border-[rgba(255,70,94,0.45)] bg-[var(--red-soft)] p-3.5 text-sm text-[#ffc2ca]"
+                  >
+                    {briefError}
+                  </div>
+                )}
 
                 {/* DIRECT DM / EMAIL OPTIONS */}
                 <div className="mt-4 border-t border-[var(--line)] pt-4">
@@ -1019,17 +1102,12 @@ export function PortfolioServicePage() {
                     animate={{ opacity: 1, y: 0 }}
                     className="mt-4 rounded-[10px] border border-[rgba(47,212,140,0.4)] bg-[rgba(47,212,140,0.09)] p-4 text-[0.9rem] text-[#c2f5de]"
                   >
-                    <strong>Brief received!</strong> Stored in MongoDB for Karan to review. You can
-                    also reach out via{' '}
-                    <a
-                      href={svc.showcaseUrl || 'https://ohiocodehunter.com'}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline"
-                    >
-                      ohiocodehunter.com
-                    </a>
-                    .
+                    <strong>Booking confirmed for {submittedEnquiry.name}!</strong>
+                    <p className="mt-1 mb-0 text-xs text-[#c2f5de]/90">
+                      Saved in MongoDB ({submittedEnquiry.email || submittedEnquiry.phone}) ·
+                      Estimate {inr(submittedEnquiry.estimatedLow)} –{' '}
+                      {inr(submittedEnquiry.estimatedHigh)}. Karan will reply with your fixed quote.
+                    </p>
                   </motion.div>
                 )}
               </div>
@@ -1099,7 +1177,7 @@ export function PortfolioServicePage() {
           <div className="flex flex-wrap justify-center gap-3">
             <button
               type="button"
-              onClick={() => scrollTo('p-estimator')}
+              onClick={() => scrollTo('p-estimator', 'p-f-name')}
               className="inline-flex min-h-[54px] cursor-pointer items-center justify-center rounded-full bg-[var(--red)] px-7 py-3.5 font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-[var(--red2)]"
             >
               Book my portfolio →
@@ -1155,7 +1233,7 @@ export function PortfolioServicePage() {
         </div>
         <button
           type="button"
-          onClick={() => scrollTo('p-estimator')}
+          onClick={() => scrollTo('p-estimator', 'p-f-name')}
           className="flex-1 cursor-pointer rounded-full bg-[var(--red)] px-6 py-3 text-center text-sm font-extrabold text-white transition hover:bg-[var(--red2)] md:flex-none"
         >
           Book my portfolio →

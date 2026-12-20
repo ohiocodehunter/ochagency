@@ -7,6 +7,8 @@ import { copyText, inr } from '../../lib/utils';
 
 export function LeadsManager({ waitlist = [], enquiries = [], canManageLeads = true, onUpdated }) {
   const [selectedEnquiry, setSelectedEnquiry] = useState(null);
+  const [noteDraft, setNoteDraft] = useState('');
+  const [savingNote, setSavingNote] = useState(false);
 
   const updateWaitlistStatus = async (id, status) => {
     try {
@@ -58,21 +60,21 @@ export function LeadsManager({ waitlist = [], enquiries = [], canManageLeads = t
 
   return (
     <div className="space-y-8">
-      {/* PORTFOLIO ENQUIRIES */}
+      {/* PORTFOLIO BOOKINGS & ENQUIRIES */}
       <div className="rounded-xl border border-[var(--line2)] bg-[var(--panel)] p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="eyebrow">Portfolio Service Briefs</p>
+            <p className="eyebrow">Portfolio Bookings</p>
             <h2 className="font-disp mt-1 text-xl font-bold">
-              Client Enquiries ({enquiries.length})
+              Booked Portfolios &amp; Briefs ({enquiries.length})
             </h2>
           </div>
         </div>
 
         {enquiries.length === 0 ? (
           <p className="m-0 text-sm text-[var(--muted)]">
-            No portfolio briefs submitted yet. Briefs submitted from the Portfolio Service estimator
-            appear here.
+            No portfolio bookings yet. When someone clicks “Book my portfolio” on the Portfolio
+            Service page, their booking appears here.
           </p>
         ) : (
           <div className="space-y-3">
@@ -89,6 +91,11 @@ export function LeadsManager({ waitlist = [], enquiries = [], canManageLeads = t
                         {enq.email}
                       </span>
                     )}
+                    {enq.phone && (
+                      <span className="font-mono-och text-xs text-[var(--green)]">
+                        {enq.phone}
+                      </span>
+                    )}
                     <span className="font-mono-och rounded bg-[var(--red-soft)] px-2 py-0.5 text-xs font-bold text-[var(--red2)]">
                       {inr(enq.estimatedLow)} – {inr(enq.estimatedHigh)}
                     </span>
@@ -96,9 +103,14 @@ export function LeadsManager({ waitlist = [], enquiries = [], canManageLeads = t
                   <p className="mt-1 mb-1 text-sm text-[var(--muted)]">
                     {enq.role} · {enq.goal || 'No goal specified'}
                   </p>
-                  <span className="font-mono-och text-[0.7rem] text-[var(--dim)]">
-                    Timeline: {enq.timeline} · Sections: {(enq.selectedSections || []).join(', ')}
+                  <span className="font-mono-och block text-[0.7rem] text-[var(--dim)]">
+                    Booked {enq.createdAt ? new Date(enq.createdAt).toLocaleString() : ''} · Timeline: {enq.timeline} · Sections: {(enq.selectedSections || []).join(', ')}
                   </span>
+                  {enq.links && (
+                    <span className="font-mono-och mt-0.5 block text-[0.7rem] text-[var(--muted)]">
+                      Links: {enq.links}
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -121,10 +133,13 @@ export function LeadsManager({ waitlist = [], enquiries = [], canManageLeads = t
                   )}
                   <button
                     type="button"
-                    onClick={() => setSelectedEnquiry(enq)}
+                    onClick={() => {
+                      setSelectedEnquiry(enq);
+                      setNoteDraft(enq.adminNotes || '');
+                    }}
                     className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--line2)] px-3 py-1.5 text-xs font-bold hover:bg-white/6"
                   >
-                    <Eye className="h-3.5 w-3.5" /> View Brief
+                    <Eye className="h-3.5 w-3.5" /> View Booking
                   </button>
                   {canManageLeads && (
                     <button
@@ -234,9 +249,46 @@ export function LeadsManager({ waitlist = [], enquiries = [], canManageLeads = t
                 <X className="h-4 w-4" />
               </Dialog.Close>
             </div>
-            <pre className="font-mono-och max-h-[55vh] overflow-auto rounded-lg border border-[var(--line)] bg-[#0b0a0f] p-4 text-xs leading-relaxed whitespace-pre-wrap text-[#eadfe2]">
+            <pre className="font-mono-och max-h-[42vh] overflow-auto rounded-lg border border-[var(--line)] bg-[#0b0a0f] p-4 text-xs leading-relaxed whitespace-pre-wrap text-[#eadfe2]">
               {selectedEnquiry?.generatedMessage}
             </pre>
+            {canManageLeads && (
+              <div className="mt-4">
+                <label className="font-mono-och mb-1 block text-[0.68rem] font-bold tracking-[0.12em] text-[var(--dim)] uppercase">
+                  Admin Notes
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    value={noteDraft}
+                    onChange={(e) => setNoteDraft(e.target.value)}
+                    placeholder="Quote sent, call scheduled, etc."
+                    className="flex-1 rounded-lg border border-[var(--line2)] bg-[#0b0a0f] px-3 py-2 text-xs text-[var(--text)] outline-none focus:border-[var(--red2)]"
+                  />
+                  <button
+                    type="button"
+                    disabled={savingNote}
+                    onClick={async () => {
+                      setSavingNote(true);
+                      try {
+                        await apiRequest(`/api/admin/enquiries/${selectedEnquiry._id}`, {
+                          method: 'PATCH',
+                          body: JSON.stringify({ adminNotes: noteDraft }),
+                        });
+                        toast.success('Admin note saved');
+                        await onUpdated();
+                      } catch (err) {
+                        toast.error(err.message);
+                      } finally {
+                        setSavingNote(false);
+                      }
+                    }}
+                    className="cursor-pointer rounded-full border border-[var(--line2)] px-4 py-2 text-xs font-bold text-white hover:bg-white/10 disabled:opacity-50"
+                  >
+                    {savingNote ? 'Saving...' : 'Save Note'}
+                  </button>
+                </div>
+              </div>
+            )}
             <div className="mt-4 flex justify-end gap-2">
               <button
                 type="button"
