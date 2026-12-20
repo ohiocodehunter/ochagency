@@ -25,6 +25,7 @@ import { PortfolioServiceManager } from '../components/admin/PortfolioServiceMan
 import { LeadsManager } from '../components/admin/LeadsManager';
 import { SiteSettingsManager } from '../components/admin/SiteSettingsManager';
 import { SubAdminAccessManager } from '../components/admin/SubAdminAccessManager';
+import { SeoHead } from '../components/SeoHead';
 import { cn } from '../lib/utils';
 
 export function AdminPage({ defaultMode = 'superadmin' }) {
@@ -172,6 +173,11 @@ export function AdminPage({ defaultMode = 'superadmin' }) {
   if (!adminToken) {
     return (
       <main className="mx-auto flex min-h-[80vh] max-w-[460px] items-center px-5 py-16">
+        <SeoHead
+          title="Admin Sign In | Karan OCH"
+          description="Restricted admin portal."
+          noindex
+        />
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -310,6 +316,11 @@ export function AdminPage({ defaultMode = 'superadmin' }) {
 
   return (
     <main className="mx-auto max-w-[1240px] px-5 py-10 sm:px-6">
+      <SeoHead
+        title={isSuperAdmin ? 'Super Admin Panel | Karan OCH' : 'Sub-Admin Panel | Karan OCH'}
+        description="Restricted admin dashboard."
+        noindex
+      />
       {/* ADMIN HEADER */}
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--line)] pb-6">
         <div>

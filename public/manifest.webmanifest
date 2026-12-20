@@ -1,0 +1,16 @@
+{
+  "name": "Karan OCH — Dev Breakdowns & Portfolio Studio",
+  "short_name": "Karan OCH",
+  "description": "Weekly research into student developers who landed internships, plus custom mobile-first portfolio websites.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a090b",
+  "theme_color": "#e8263d",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

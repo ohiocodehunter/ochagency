@@ -277,6 +277,123 @@ export function SiteSettingsManager({ settings, onUpdated }) {
           }
         />
       </div>
+
+      {/* Advanced SEO Settings */}
+      <div className="rounded-lg border border-[var(--line)] bg-black/25 p-4">
+        <span className={labelCls}>Advanced SEO &amp; Social Metadata</span>
+        <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div>
+            <label className={labelCls}>Canonical Site URL</label>
+            <input
+              className={inputCls}
+              placeholder="https://yourstudio.netlify.app"
+              value={form.seo?.siteUrl || ''}
+              onChange={(e) =>
+                setForm({ ...form, seo: { ...form.seo, siteUrl: e.target.value } })
+              }
+            />
+          </div>
+          <div>
+            <label className={labelCls}>OG Share Image URL</label>
+            <input
+              className={inputCls}
+              placeholder="/og-card.png"
+              value={form.seo?.ogImageUrl || '/og-card.png'}
+              onChange={(e) =>
+                setForm({ ...form, seo: { ...form.seo, ogImageUrl: e.target.value } })
+              }
+            />
+          </div>
+          <div>
+            <label className={labelCls}>Google Search Console Token</label>
+            <input
+              className={inputCls}
+              placeholder="google-site-verification code"
+              value={form.seo?.googleVerification || ''}
+              onChange={(e) =>
+                setForm({ ...form, seo: { ...form.seo, googleVerification: e.target.value } })
+              }
+            />
+          </div>
+        </div>
+
+        <div className="mt-3">
+          <label className={labelCls}>SEO Keywords</label>
+          <input
+            className={inputCls}
+            value={form.seo?.keywords || ''}
+            onChange={(e) =>
+              setForm({ ...form, seo: { ...form.seo, keywords: e.target.value } })
+            }
+          />
+        </div>
+
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div>
+            <label className={labelCls}>Home Page Title</label>
+            <input
+              className={inputCls}
+              value={form.seo?.homeTitle || ''}
+              onChange={(e) =>
+                setForm({ ...form, seo: { ...form.seo, homeTitle: e.target.value } })
+              }
+            />
+          </div>
+          <div>
+            <label className={labelCls}>Home Page Meta Description</label>
+            <input
+              className={inputCls}
+              value={form.seo?.homeDescription || ''}
+              onChange={(e) =>
+                setForm({ ...form, seo: { ...form.seo, homeDescription: e.target.value } })
+              }
+            />
+          </div>
+          <div>
+            <label className={labelCls}>Dev Breakdowns Title</label>
+            <input
+              className={inputCls}
+              value={form.seo?.devTitle || ''}
+              onChange={(e) =>
+                setForm({ ...form, seo: { ...form.seo, devTitle: e.target.value } })
+              }
+            />
+          </div>
+          <div>
+            <label className={labelCls}>Dev Breakdowns Meta Description</label>
+            <input
+              className={inputCls}
+              value={form.seo?.devDescription || ''}
+              onChange={(e) =>
+                setForm({ ...form, seo: { ...form.seo, devDescription: e.target.value } })
+              }
+            />
+          </div>
+          <div>
+            <label className={labelCls}>Portfolio Service Title</label>
+            <input
+              className={inputCls}
+              value={form.seo?.portfolioTitle || ''}
+              onChange={(e) =>
+                setForm({ ...form, seo: { ...form.seo, portfolioTitle: e.target.value } })
+              }
+            />
+          </div>
+          <div>
+            <label className={labelCls}>Portfolio Service Meta Description</label>
+            <input
+              className={inputCls}
+              value={form.seo?.portfolioDescription || ''}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  seo: { ...form.seo, portfolioDescription: e.target.value },
+                })
+              }
+            />
+          </div>
+        </div>
+      </div>
     </form>
   );
 }

@@ -11,6 +11,18 @@ export default defineConfig({
         target: 'http://localhost:5050',
         changeOrigin: true,
       },
+      '/sitemap.xml': {
+        target: 'http://localhost:5050',
+        changeOrigin: true,
+      },
+      '/robots.txt': {
+        target: 'http://localhost:5050',
+        changeOrigin: true,
+      },
+      '/llms.txt': {
+        target: 'http://localhost:5050',
+        changeOrigin: true,
+      },
     },
   },
   build: {

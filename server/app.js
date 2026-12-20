@@ -149,7 +149,137 @@ app.get('/api/auth/me', requireAdmin, (req, res) => {
   res.json({ ok: true, admin: { email: req.admin.email, role: req.admin.role } });
 });
 
+function resolveSiteOrigin(req, settings) {
+  const configured = settings?.seo?.siteUrl?.trim().replace(/\/+$/, '');
+  if (configured) return configured;
+  const proto = req.headers['x-forwarded-proto'] || req.protocol || 'https';
+  const host = req.headers['x-forwarded-host'] || req.get('host') || 'ohiocodehunter.com';
+  return `${proto}://${host}`;
+}
+
+function escapeXml(str) {
+  return String(str).replace(/[<>&'"]/g, (ch) => {
+    switch (ch) {
+      case '<': return '&lt;';
+      case '>': return '&gt;';
+      case '&': return '&amp;';
+      case "'": return '&apos;';
+      case '"': return '&quot;';
+      default: return ch;
+    }
+  });
+}
+
+app.get(['/robots.txt', '/api/robots.txt'], async (req, res) => {
+  let settings = null;
+  try {
+    await connectDB();
+    settings = await SiteSettings.findOne({ key: 'default' });
+  } catch {
+    // use request origin fallback
+  }
+  const origin = resolveSiteOrigin(req, settings);
+  res.type('text/plain; charset=utf-8');
+  res.send(
+    [
+      'User-agent: *',
+      'Allow: /',
+      'Disallow: /admin',
+      'Disallow: /admin/',
+      'Disallow: /sub-admin',
+      'Disallow: /sub-admin/',
+      'Disallow: /api/',
+      '',
+      `Sitemap: ${origin}/sitemap.xml`,
+    ].join('\n')
+  );
+});
+
 app.use(withDB);
+
+app.get(['/sitemap.xml', '/api/sitemap.xml'], async (req, res) => {
+  try {
+    const [settings, breakdowns] = await Promise.all([
+      SiteSettings.findOne({ key: 'default' }),
+      Breakdown.find({ status: 'published' }).sort({ order: 1, updatedAt: -1 }),
+    ]);
+
+    const origin = resolveSiteOrigin(req, settings);
+    const today = new Date().toISOString().split('T')[0];
+
+    const urls = [
+      { loc: `${origin}/`, lastmod: today, changefreq: 'weekly', priority: '1.0' },
+      { loc: `${origin}/dev-breakdowns`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+      { loc: `${origin}/portfolio-service`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+      ...breakdowns.map((b) => ({
+        loc: `${origin}/dev-breakdowns?issue=${encodeURIComponent(b.slug)}`,
+        lastmod: (b.updatedAt || new Date()).toISOString().split('T')[0],
+        changefreq: 'monthly',
+        priority: '0.8',
+      })),
+    ];
+
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+      .map(
+        (u) =>
+          `  <url>\n    <loc>${escapeXml(u.loc)}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+      )
+      .join('\n')}\n</urlset>`;
+
+    res.set('Cache-Control', 'public, max-age=3600');
+    res.type('application/xml; charset=utf-8');
+    res.send(xml);
+  } catch (err) {
+    res.status(500).type('text/plain').send(`Sitemap error: ${err.message}`);
+  }
+});
+
+app.get(['/llms.txt', '/api/llms.txt'], async (req, res) => {
+  try {
+    const [settings, svc, breakdowns, projects] = await Promise.all([
+      SiteSettings.findOne({ key: 'default' }),
+      PortfolioService.findOne({ key: 'default' }),
+      Breakdown.find({ status: 'published' }).sort({ order: 1 }),
+      PortfolioProject.find({ isVisible: true }).sort({ order: 1 }),
+    ]);
+
+    const origin = resolveSiteOrigin(req, settings);
+    const currency = svc?.currencySymbol || '₹';
+    const basePrice = svc?.basePrice ?? 7999;
+    const devPrice = settings?.devMonthlyPrice ?? 499;
+
+    const lines = [
+      `# ${settings?.brandName || 'Karan OCH'} Studio`,
+      '',
+      `> ${settings?.seo?.defaultDescription || 'Dev Breakdowns & Custom Portfolio Website Studio by Karan OCH.'}`,
+      '',
+      '## Main Pages',
+      `- Home: ${origin}/`,
+      `- Dev Breakdowns (${currency}${devPrice}/month founding waitlist): ${origin}/dev-breakdowns`,
+      `- Portfolio Service (from ${currency}${basePrice}/site): ${origin}/portfolio-service`,
+      '',
+      '## Published Dev Breakdowns',
+      ...breakdowns.map(
+        (b) =>
+          `- ${b.issueNumber}: ${b.title} — ${b.summary} (${origin}/dev-breakdowns?issue=${encodeURIComponent(b.slug)})`
+      ),
+      '',
+      '## Featured Portfolio Projects',
+      ...projects.map((p) => `- ${p.title}: ${p.description}`),
+      '',
+      '## Direct Contact',
+      `- Email: ${settings?.contactEmail || 'evercoderbykaran@gmail.com'}`,
+      `- GitHub: ${settings?.githubUrl || 'https://github.com/ohiocodehunter'}`,
+      `- LinkedIn: ${settings?.linkedinUrl || 'https://www.linkedin.com/in/ohiocodehunter'}`,
+    ];
+
+    res.set('Cache-Control', 'public, max-age=3600');
+    res.type('text/plain; charset=utf-8');
+    res.send(lines.join('\n'));
+  } catch (err) {
+    res.status(500).type('text/plain').send(err.message);
+  }
+});
 
 app.get('/api/health', async (_req, res) => {
   res.json({

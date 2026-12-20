@@ -63,6 +63,53 @@ const siteSettingsSchema = new mongoose.Schema(
           "Correct — that's exactly why I do this. I'm not teaching from success; I'm researching people who succeeded and saving you the hours of studying them yourself. Watch whether it works for me, too. If it doesn't, you'll see that in public as well.",
       },
     },
+    seo: {
+      siteUrl: { type: String, default: '' },
+      defaultTitle: {
+        type: String,
+        default: 'Karan OCH — Dev Breakdowns & Custom Portfolio Studio',
+      },
+      defaultDescription: {
+        type: String,
+        default:
+          'Dev Breakdowns: weekly research into student developers who landed internships. Portfolio Service: fast, custom portfolio websites for students, developers, and creators by Karan OCH.',
+      },
+      keywords: {
+        type: String,
+        default:
+          'Karan OCH, Dev Breakdowns, student developer portfolio, custom portfolio website India, MERN developer portfolio, internship outreach patterns, ohiocodehunter',
+      },
+      ogImageUrl: { type: String, default: '/og-card.png' },
+      twitterHandle: { type: String, default: '@ohiocodehunter' },
+      googleVerification: { type: String, default: '' },
+      homeTitle: {
+        type: String,
+        default: 'Karan OCH — Dev Breakdowns & Custom Portfolio Studio',
+      },
+      homeDescription: {
+        type: String,
+        default:
+          'Weekly teardowns of student developers who landed internships, plus custom mobile-first portfolio websites built for students and creators.',
+      },
+      devTitle: {
+        type: String,
+        default: 'Dev Breakdowns — Internship Teardowns & Playbooks | Karan OCH',
+      },
+      devDescription: {
+        type: String,
+        default:
+          'Weekly research dissecting real student developers who landed internships — outreach scripts, 7-day action plans, and templates with sources.',
+      },
+      portfolioTitle: {
+        type: String,
+        default: 'Portfolio Service — Custom Websites for Devs & Creators | Karan OCH',
+      },
+      portfolioDescription: {
+        type: String,
+        default:
+          'Get a fast, custom, mobile-first portfolio website built around your projects and links. Estimate your build live and get a fixed quote in writing.',
+      },
+    },
   },
   { timestamps: true }
 );

@@ -1,17 +1,19 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import * as Tabs from '@radix-ui/react-tabs';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Download, Lock, ArrowLeft, Sparkles } from 'lucide-react';
+import { Check, Download, Lock, ArrowLeft } from 'lucide-react';
 import { toast } from 'sonner';
 import { useSiteData } from '../context/DataContext';
 import { Reveal, SectionHeader, StatusChip, Ticker } from '../components/MotionPrimitives';
 import { FaqAccordion } from '../components/FaqAccordion';
+import { SeoHead } from '../components/SeoHead';
 import { apiRequest } from '../lib/api';
 import { cn, inr } from '../lib/utils';
 
 export function DevBreakdownsPage() {
   const { breakdowns, settings, portfolioService } = useSiteData();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const publishedList = useMemo(
     () => breakdowns.filter((b) => b.status === 'published'),
@@ -20,9 +22,20 @@ export function DevBreakdownsPage() {
   const defaultFeatured =
     publishedList.find((b) => b.isFeatured) || publishedList[0] || breakdowns[0];
 
-  const [selectedSlug, setSelectedSlug] = useState('');
+  const urlIssueSlug = searchParams.get('issue') || '';
+  const [selectedSlug, setSelectedSlug] = useState(urlIssueSlug);
   const activeIssue =
-    publishedList.find((b) => b.slug === selectedSlug) || defaultFeatured;
+    publishedList.find((b) => b.slug === (urlIssueSlug || selectedSlug)) || defaultFeatured;
+
+  const selectIssue = (slug) => {
+    setSelectedSlug(slug);
+    setCheckedDays({});
+    if (slug && slug !== defaultFeatured?.slug) {
+      setSearchParams({ issue: slug }, { replace: true });
+    } else {
+      setSearchParams({}, { replace: true });
+    }
+  };
 
   const libraryItems = useMemo(
     () => breakdowns.filter((b) => b.slug !== activeIssue?.slug),
@@ -114,8 +127,68 @@ export function DevBreakdownsPage() {
     }
   };
 
+  const seo = settings?.seo || {};
+  const siteOrigin =
+    seo.siteUrl?.trim().replace(/\/+$/, '') ||
+    (typeof window !== 'undefined' ? window.location.origin : '');
+  const isCustomIssue = urlIssueSlug && activeIssue?.slug === urlIssueSlug;
+  const canonicalPath = isCustomIssue
+    ? `/dev-breakdowns?issue=${encodeURIComponent(activeIssue.slug)}`
+    : '/dev-breakdowns';
+
+  const devJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` },
+          { '@type': 'ListItem', position: 2, name: 'Dev Breakdowns', item: `${siteOrigin}/dev-breakdowns` },
+        ],
+      },
+      ...(activeIssue
+        ? [
+            {
+              '@type': 'Article',
+              headline: `${activeIssue.issueNumber} — ${activeIssue.title}`,
+              description: activeIssue.summary,
+              author: { '@type': 'Person', name: settings?.brandName || 'Karan OCH' },
+              mainEntityOfPage: `${siteOrigin}${canonicalPath}`,
+            },
+          ]
+        : []),
+      ...((settings?.devFaqs || []).length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              mainEntity: settings.devFaqs.map((f) => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: { '@type': 'Answer', text: f.answer },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+
   return (
     <main className="pb-28" aria-label="Dev Breakdowns">
+      <SeoHead
+        title={
+          isCustomIssue && activeIssue
+            ? `${activeIssue.issueNumber}: ${activeIssue.title} | Dev Breakdowns`
+            : seo.devTitle || 'Dev Breakdowns — Internship Teardowns & Playbooks | Karan OCH'
+        }
+        description={
+          isCustomIssue && activeIssue
+            ? activeIssue.summary
+            : seo.devDescription || seo.defaultDescription
+        }
+        canonicalPath={canonicalPath}
+        ogType={isCustomIssue ? 'article' : 'website'}
+        jsonLd={devJsonLd}
+      />
       <div className="mx-auto max-w-[1240px] px-5 pt-6 sm:px-6">
         <Link
           to="/"
@@ -261,10 +334,7 @@ export function DevBreakdownsPage() {
                 <button
                   key={iss.slug}
                   type="button"
-                  onClick={() => {
-                    setSelectedSlug(iss.slug);
-                    setCheckedDays({});
-                  }}
+                  onClick={() => selectIssue(iss.slug)}
                   className={cn(
                     'cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-bold transition',
                     activeIssue?.slug === iss.slug
@@ -605,8 +675,7 @@ export function DevBreakdownsPage() {
                       <button
                         type="button"
                         onClick={() => {
-                          setSelectedSlug(item.slug);
-                          setCheckedDays({});
+                          selectIssue(item.slug);
                           scrollTo('d-anatomy');
                           toast.success(`Loaded ${item.issueNumber} in reader above`);
                         }}

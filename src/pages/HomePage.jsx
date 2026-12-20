@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { useSiteData } from '../context/DataContext';
 import { Reveal, SectionHeader, StatusChip, Ticker } from '../components/MotionPrimitives';
 import { HomeQuiz } from '../components/HomeQuiz';
+import { SeoHead } from '../components/SeoHead';
 import { inr } from '../lib/utils';
 
 export function HomePage() {
@@ -17,8 +18,50 @@ export function HomePage() {
   const portfolioCurrency = portfolioService?.currencySymbol || '₹';
   const proofCells = settings?.proofCells || [];
 
+  const seo = settings?.seo || {};
+  const siteOrigin =
+    seo.siteUrl?.trim().replace(/\/+$/, '') ||
+    (typeof window !== 'undefined' ? window.location.origin : '');
+
+  const homeJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Person',
+        name: settings?.brandName || 'Karan OCH',
+        url: siteOrigin || 'https://ohiocodehunter.com',
+        sameAs: [
+          settings?.githubUrl || 'https://github.com/ohiocodehunter',
+          settings?.linkedinUrl || 'https://www.linkedin.com/in/ohiocodehunter',
+          settings?.twitterUrl || 'https://x.com/ohiocodehunter',
+        ].filter(Boolean),
+        jobTitle: 'Full-Stack MERN Developer & Studio Founder',
+      },
+      {
+        '@type': 'WebSite',
+        name: settings?.brandName || 'Karan OCH Studio',
+        url: siteOrigin || 'https://ohiocodehunter.com',
+        description: seo.homeDescription || seo.defaultDescription,
+      },
+      {
+        '@type': 'ProfessionalService',
+        name: `${settings?.brandName || 'Karan OCH'} Studio`,
+        url: siteOrigin || 'https://ohiocodehunter.com',
+        email: settings?.contactEmail || 'evercoderbykaran@gmail.com',
+        priceRange: `${inr(devPrice)} – ${inr(basePrice, portfolioCurrency)}+`,
+        areaServed: 'Worldwide',
+      },
+    ],
+  };
+
   return (
     <main aria-label="Home">
+      <SeoHead
+        title={seo.homeTitle || seo.defaultTitle}
+        description={seo.homeDescription || seo.defaultDescription}
+        canonicalPath="/"
+        jsonLd={homeJsonLd}
+      />
       <Ticker items={settings?.homeTickers || []} />
 
       {/* HERO */}

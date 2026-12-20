@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { useSiteData } from '../context/DataContext';
 import { Reveal, SectionHeader, StatusChip, Ticker } from '../components/MotionPrimitives';
 import { FaqAccordion } from '../components/FaqAccordion';
+import { SeoHead } from '../components/SeoHead';
 import { apiRequest } from '../lib/api';
 import { cn, copyText, inr } from '../lib/utils';
 
@@ -213,8 +214,70 @@ export function PortfolioServicePage() {
 
   const beforeAfter = svc.beforeAfter || {};
 
+  const seo = settings?.seo || {};
+  const siteOrigin =
+    seo.siteUrl?.trim().replace(/\/+$/, '') ||
+    (typeof window !== 'undefined' ? window.location.origin : '');
+
+  const portfolioJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Portfolio Service',
+            item: `${siteOrigin}/portfolio-service`,
+          },
+        ],
+      },
+      {
+        '@type': 'Service',
+        name: 'Custom Portfolio Website Service',
+        provider: {
+          '@type': 'Person',
+          name: settings?.brandName || 'Karan OCH',
+          url: svc.showcaseUrl || 'https://ohiocodehunter.com',
+        },
+        description: seo.portfolioDescription || svc.heroLede,
+        areaServed: 'Worldwide',
+        offers: {
+          '@type': 'Offer',
+          price: String(basePrice),
+          priceCurrency: currency === '₹' ? 'INR' : 'USD',
+          url: `${siteOrigin}/portfolio-service`,
+          availability: 'https://schema.org/InStock',
+        },
+      },
+      ...((svc.faqs || []).length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              mainEntity: svc.faqs.map((f) => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: { '@type': 'Answer', text: f.answer },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+
   return (
     <main className="pb-28" aria-label="Portfolio Service">
+      <SeoHead
+        title={
+          seo.portfolioTitle ||
+          'Portfolio Service — Custom Websites for Devs & Creators | Karan OCH'
+        }
+        description={seo.portfolioDescription || seo.defaultDescription}
+        canonicalPath="/portfolio-service"
+        jsonLd={portfolioJsonLd}
+      />
       <div className="mx-auto max-w-[1240px] px-5 pt-6 sm:px-6">
         <Link
           to="/"
