@@ -1,6 +1,6 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ShieldCheck } from 'lucide-react';
+import { Mail, MessageCircle, Linkedin, Github } from 'lucide-react';
 import { Toaster } from 'sonner';
 import { useSiteData } from '../context/DataContext';
 import { CursorGlow } from './MotionPrimitives';
@@ -13,6 +13,14 @@ export function Layout() {
   const devPrice = settings?.devMonthlyPrice ?? 499;
   const basePrice = portfolioService?.basePrice ?? 7999;
   const isAdmin = location.pathname.startsWith('/admin');
+
+  const contactEmail = settings?.contactEmail || 'evercoderbykaran@gmail.com';
+  const linkedinUrl = settings?.linkedinUrl || 'https://www.linkedin.com/in/ohiocodehunter';
+  const twitterUrl = settings?.twitterUrl || 'https://x.com/ohiocodehunter';
+  const githubUrl =
+    settings?.githubUrl || portfolioService?.githubUrl || 'https://github.com/ohiocodehunter';
+  const waDigits = String(settings?.whatsappNumber || '').replace(/\D/g, '');
+  const whatsappUrl = waDigits ? `https://wa.me/${waDigits}` : '';
 
   const navItems = [
     { to: '/', label: 'Home' },
@@ -80,20 +88,6 @@ export function Layout() {
                 {item.label}
               </NavLink>
             ))}
-
-            <Link
-              to="/admin"
-              className={cn(
-                'ml-1 inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.78rem] font-bold transition',
-                isAdmin
-                  ? 'border-[var(--red2)] bg-[var(--red)] text-white'
-                  : 'border-[var(--line2)] bg-white/[0.03] text-[var(--muted)] hover:border-white/40 hover:text-white'
-              )}
-              title="Open Admin Panel"
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Admin</span>
-            </Link>
           </div>
         </div>
       </nav>
@@ -103,7 +97,7 @@ export function Layout() {
       </div>
 
       {!isAdmin && (
-        <footer className="relative z-10 border-t border-[var(--line)] py-10 text-[0.92rem] text-[var(--dim)]">
+        <footer className="relative z-10 border-t border-[var(--line)] py-10 pb-28 text-[0.92rem] text-[var(--dim)]">
           <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-4 px-6">
             <span>
               <strong className="text-[var(--text)]">{settings?.brandName || 'Karan OCH'}</strong> · Dev Breakdowns &amp; Portfolio Service
@@ -118,9 +112,38 @@ export function Layout() {
               <Link to="/portfolio-service" className="font-bold text-[var(--muted)] no-underline hover:text-white">
                 Portfolio Service
               </Link>
-              <Link to="/admin" className="font-bold text-[var(--muted)] no-underline hover:text-white">
-                Admin Panel
-              </Link>
+              <a
+                href={`mailto:${contactEmail}`}
+                className="inline-flex items-center gap-1.5 font-bold text-[var(--muted)] no-underline hover:text-white"
+              >
+                <Mail className="h-3.5 w-3.5" /> Email
+              </a>
+              <a
+                href={linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-bold text-[var(--muted)] no-underline hover:text-white"
+              >
+                <Linkedin className="h-3.5 w-3.5" /> LinkedIn
+              </a>
+              {whatsappUrl && (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-bold text-[var(--muted)] no-underline hover:text-white"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
+                </a>
+              )}
+              <a
+                href={twitterUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-[var(--muted)] no-underline hover:text-white"
+              >
+                X / Twitter
+              </a>
               <a
                 href={portfolioService?.showcaseUrl || 'https://ohiocodehunter.com'}
                 target="_blank"
@@ -130,12 +153,12 @@ export function Layout() {
                 ohiocodehunter.com
               </a>
               <a
-                href={portfolioService?.githubUrl || 'https://github.com/ohiocodehunter'}
+                href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-bold text-[var(--muted)] no-underline hover:text-white"
+                className="inline-flex items-center gap-1.5 font-bold text-[var(--muted)] no-underline hover:text-white"
               >
-                GitHub
+                <Github className="h-3.5 w-3.5" /> GitHub
               </a>
             </span>
             <span>Built in public. No hype, no guarantees.</span>

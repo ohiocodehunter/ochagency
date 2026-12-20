@@ -178,28 +178,114 @@ export const initialBreakdowns = [
     ],
   },
   {
-    issueNumber: 'DB-002',
+    issueNumber: '#002',
     slug: 'project-post-that-turned-into-interview-calls',
     title: 'The project post that turned into interview calls',
-    headline: 'Framing a side project as proof of work',
+    headline: 'Stop posting “I built a clone.” Frame the problem it solves.',
     summary:
-      'How one student framed a side project as proof of work — hook, screenshots, and the follow-up DMs that converted.',
-    personName: 'Research Queue #002',
-    company: 'Tech Startups',
+      'How a 3rd-year student turned an ignored weekend side project into 3 startup interview calls in 48 hours — by rewriting the hook, recording a 40-second demo, and DMing founders who engaged.',
+    personName: 'Preview Issue #002',
+    company: 'Early-Stage SaaS',
     category: 'internship',
-    categoryLabel: 'Internship win',
-    metaTag: 'Template + script',
-    source: 'Founding library queue',
-    status: 'upcoming',
+    categoryLabel: 'Internship win · Free Preview',
+    metaTag: 'Free preview · Template + script',
+    source: 'Founding library preview',
+    status: 'published',
     isFeatured: false,
     order: 2,
-    stats: [],
-    storyTimeline: [],
-    whyItMatters: [],
-    patternFormula: [],
-    honestCaveat: '',
-    actionPlan: [],
-    templates: [],
+    stats: [
+      { value: '40s', label: 'Screen recording demo' },
+      { value: '18k', label: 'Post impressions' },
+      { value: '14', label: 'Warm founder DMs' },
+      { value: '3', label: 'Interview calls booked' },
+    ],
+    storyTimeline: [
+      {
+        stepNumber: 1,
+        when: 'The mistake',
+        title: 'Posted a GitHub link with zero context',
+        description:
+          'First post said “Built an expense tracker in MERN! Check it out.” Result: 12 likes from friends, zero recruiter views.',
+      },
+      {
+        stepNumber: 2,
+        when: 'The reframe',
+        title: 'Rebuilt the hook around a real pain',
+        description:
+          'Instead of listing tech stack first, opened with the exact problem: “Splitwise paywalls hit us on a college trip, so I built a zero-limit split tool in 36 hours.”',
+      },
+      {
+        stepNumber: 3,
+        when: 'The proof',
+        title: 'Attached a 40-second raw video demo',
+        description:
+          'No intro slide, no music. Screen recording started at second 1 showing the working flow on a phone and desktop.',
+      },
+      {
+        stepNumber: 4,
+        when: 'The outreach',
+        title: 'Messaged everyone who liked or commented',
+        description:
+          'Sent a short 2-line DM to founders and engineers who reacted: thanked them and asked for 1 piece of product feedback.',
+      },
+      {
+        stepNumber: 5,
+        when: 'The result',
+        title: '3 interview calls in 48 hours',
+        description:
+          'Two startup founders asked for his resume directly in the thread and invited him to a technical chat that week.',
+      },
+    ],
+    whyItMatters: [
+      'Recruiters scroll LinkedIn on phones — a 40s video plays instantly without clicking a GitHub link.',
+      'Leading with “why” beats leading with “MERN stack” every single time.',
+      'Engagement on your post is a warm list of leads waiting for a 2-line DM.',
+      'You can apply this reframe to an existing project you already finished.',
+    ],
+    patternFormula: [
+      {
+        number: '01',
+        title: 'Problem first, stack second',
+        description: 'Nobody hires a React app; they hire someone who noticed a friction point and shipped a fix.',
+      },
+      {
+        number: '02',
+        title: 'Show the product in the first 3 seconds',
+        description: 'Skip “Hey LinkedIn fam!” and start the video directly on the working UI.',
+      },
+      {
+        number: '03',
+        title: 'Trade feedback for conversations',
+        description: 'Asking “what would you break or change?” gets way higher reply rates than “are you hiring?”',
+      },
+    ],
+    honestCaveat:
+      'One post won’t go viral on command. The leverage comes from doing this for 3–4 focused builds and DMing every relevant person who engages.',
+    actionPlan: [
+      { day: 1, title: 'Pick one finished project', description: 'Choose the project with the clearest visual flow.' },
+      { day: 2, title: 'Write 3 problem-first hooks', description: 'Draft hooks that explain who it helps in one sentence.' },
+      { day: 3, title: 'Record a 40s raw demo', description: 'Capture the core workflow cleanly with zero fluff.' },
+      { day: 4, title: 'Publish + link in comments', description: 'Post the video natively and drop live + repo links in comment #1.' },
+      { day: 5, title: 'Reply to every comment fast', description: 'Keep the thread alive in the first 2 hours.' },
+      { day: 6, title: 'DM relevant profile viewers', description: 'Send a short, no-pressure feedback ask to engineers/founders.' },
+      { day: 7, title: 'Log what got clicks', description: 'Save the best-performing framing for your portfolio card.' },
+    ],
+    templates: [
+      {
+        title: 'Problem-first LinkedIn hook',
+        description: 'The 4-line post structure that turns a repo into a story.',
+        previewSnippet: 'I got tired of [pain point], so I spent [time] building [solution]…',
+        fullContent: '',
+        isLocked: true,
+      },
+      {
+        title: 'Warm reaction DM',
+        description: 'What to send people who liked or viewed your demo post.',
+        previewSnippet: 'Hey [Name], thanks for checking out [Project] — curious what you’d improve first?',
+        fullContent: '',
+        isLocked: true,
+      },
+    ],
   },
   {
     issueNumber: 'DB-003',
@@ -517,6 +603,11 @@ export const initialSiteSettings = {
   key: 'default',
   brandName: 'Karan OCH',
   brandTagline: 'Build · Learn · Ship',
+  contactEmail: 'evercoderbykaran@gmail.com',
+  linkedinUrl: 'https://www.linkedin.com/in/ohiocodehunter',
+  twitterUrl: 'https://x.com/ohiocodehunter',
+  whatsappNumber: '',
+  githubUrl: 'https://github.com/ohiocodehunter',
   homeTickers: [
     'Issue #001 is out — read the teardown',
     'Founding waitlist open · ₹499/month',

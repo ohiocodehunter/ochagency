@@ -95,6 +95,58 @@ export function SiteSettingsManager({ settings, onUpdated }) {
         </div>
       </div>
 
+      <div className="rounded-lg border border-[var(--line)] bg-black/25 p-4">
+        <span className={labelCls}>Direct Buyer Contact &amp; Social Links</span>
+        <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div>
+            <label className={labelCls}>Contact Email</label>
+            <input
+              type="email"
+              className={inputCls}
+              placeholder="you@gmail.com"
+              value={form.contactEmail || ''}
+              onChange={(e) => setForm({ ...form, contactEmail: e.target.value })}
+            />
+          </div>
+          <div>
+            <label className={labelCls}>LinkedIn URL</label>
+            <input
+              className={inputCls}
+              placeholder="https://www.linkedin.com/in/..."
+              value={form.linkedinUrl || ''}
+              onChange={(e) => setForm({ ...form, linkedinUrl: e.target.value })}
+            />
+          </div>
+          <div>
+            <label className={labelCls}>WhatsApp Number (with country code)</label>
+            <input
+              className={inputCls}
+              placeholder="e.g. 919876543210"
+              value={form.whatsappNumber || ''}
+              onChange={(e) => setForm({ ...form, whatsappNumber: e.target.value })}
+            />
+          </div>
+          <div>
+            <label className={labelCls}>X / Twitter URL</label>
+            <input
+              className={inputCls}
+              placeholder="https://x.com/..."
+              value={form.twitterUrl || ''}
+              onChange={(e) => setForm({ ...form, twitterUrl: e.target.value })}
+            />
+          </div>
+          <div>
+            <label className={labelCls}>GitHub URL</label>
+            <input
+              className={inputCls}
+              placeholder="https://github.com/ohiocodehunter"
+              value={form.githubUrl || ''}
+              onChange={(e) => setForm({ ...form, githubUrl: e.target.value })}
+            />
+          </div>
+        </div>
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-3">
         <div>
           <label className={labelCls}>Home Tickers (one per line)</label>

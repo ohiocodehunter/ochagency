@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Copy, Check, Send, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Copy, Check, Send, ExternalLink, Mail, Linkedin, MessageCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { useSiteData } from '../context/DataContext';
 import { Reveal, SectionHeader, StatusChip, Ticker } from '../components/MotionPrimitives';
@@ -104,6 +104,22 @@ export function PortfolioServicePage() {
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '') || 'yourname';
 
+  const contactEmail = settings?.contactEmail || 'evercoderbykaran@gmail.com';
+  const linkedinUrl = settings?.linkedinUrl || 'https://www.linkedin.com/in/ohiocodehunter';
+  const twitterUrl = settings?.twitterUrl || 'https://x.com/ohiocodehunter';
+  const waDigits = String(settings?.whatsappNumber || '').replace(/\D/g, '');
+  const whatsappShareUrl = waDigits
+    ? `https://wa.me/${waDigits}?text=${encodeURIComponent(generatedMessage)}`
+    : `https://wa.me/?text=${encodeURIComponent(generatedMessage)}`;
+  const mailtoUrl = `mailto:${contactEmail}?subject=${encodeURIComponent(
+    `Portfolio Website Brief — ${nameInput.trim() || 'New Enquiry'}`
+  )}&body=${encodeURIComponent(generatedMessage)}`;
+
+  const handleCopyForDm = async (platform) => {
+    await copyText(generatedMessage);
+    toast.success(`Brief copied — paste it in your ${platform} DM!`);
+  };
+
   const scrollTo = (id) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -157,7 +173,7 @@ export function PortfolioServicePage() {
   const beforeAfter = svc.beforeAfter || {};
 
   return (
-    <main className="pb-20 md:pb-0" aria-label="Portfolio Service">
+    <main className="pb-28" aria-label="Portfolio Service">
       <div className="mx-auto max-w-[1240px] px-5 pt-6 sm:px-6">
         <Link
           to="/"
@@ -956,6 +972,47 @@ export function PortfolioServicePage() {
                   </button>
                 </div>
 
+                {/* DIRECT DM / EMAIL OPTIONS */}
+                <div className="mt-4 border-t border-[var(--line)] pt-4">
+                  <p className="font-mono-och mb-2.5 text-[0.68rem] font-bold tracking-[0.14em] text-[var(--dim)] uppercase">
+                    Or send directly via DM / Email (copies brief for DMs)
+                  </p>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    <a
+                      href={mailtoUrl}
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[var(--line2)] bg-white/[0.03] px-3 py-2 text-xs font-bold text-[var(--text)] no-underline transition hover:border-[var(--red2)] hover:bg-[var(--red-soft)]"
+                    >
+                      <Mail className="h-3.5 w-3.5 text-[var(--red2)]" /> Email
+                    </a>
+                    <a
+                      href={linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => handleCopyForDm('LinkedIn')}
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[var(--line2)] bg-white/[0.03] px-3 py-2 text-xs font-bold text-[var(--text)] no-underline transition hover:border-[var(--red2)] hover:bg-[var(--red-soft)]"
+                    >
+                      <Linkedin className="h-3.5 w-3.5 text-[var(--red2)]" /> LinkedIn
+                    </a>
+                    <a
+                      href={whatsappShareUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[var(--line2)] bg-white/[0.03] px-3 py-2 text-xs font-bold text-[var(--text)] no-underline transition hover:border-[var(--red2)] hover:bg-[var(--red-soft)]"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5 text-[var(--green)]" /> WhatsApp
+                    </a>
+                    <a
+                      href={twitterUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => handleCopyForDm('X / Twitter')}
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[var(--line2)] bg-white/[0.03] px-3 py-2 text-xs font-bold text-[var(--text)] no-underline transition hover:border-[var(--red2)] hover:bg-[var(--red-soft)]"
+                    >
+                      X / Twitter
+                    </a>
+                  </div>
+                </div>
+
                 {submittedEnquiry && (
                   <motion.div
                     initial={{ opacity: 0, y: 6 }}
@@ -1088,20 +1145,20 @@ export function PortfolioServicePage() {
         </div>
       </div>
 
-      {/* MOBILE STICKY CTA */}
-      <div className="fixed right-0 bottom-0 left-0 z-40 flex items-center gap-3 border-t border-[var(--line2)] bg-[rgba(10,9,11,0.94)] px-4 py-3 backdrop-blur-md md:hidden">
+      {/* STICKY BOTTOM CTA (MOBILE + DESKTOP) */}
+      <div className="fixed right-0 bottom-0 left-0 z-40 flex items-center justify-between gap-4 border-t border-[var(--line2)] bg-[rgba(10,9,11,0.94)] px-4 py-3 backdrop-blur-md md:right-auto md:bottom-4 md:left-1/2 md:w-auto md:min-w-[540px] md:-translate-x-1/2 md:rounded-full md:border md:px-5 md:py-2.5 md:shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
         <div className="leading-tight">
           <b className="font-disp block text-[1.1rem]">From {inr(basePrice)}</b>
           <span className="font-mono-och text-[0.6rem] tracking-[0.1em] text-[var(--muted)] uppercase">
-            Fixed quote first
+            Fixed quote first · custom build
           </span>
         </div>
         <button
           type="button"
           onClick={() => scrollTo('p-estimator')}
-          className="flex-1 cursor-pointer rounded-full bg-[var(--red)] py-3 text-center font-extrabold text-white"
+          className="flex-1 cursor-pointer rounded-full bg-[var(--red)] px-6 py-3 text-center text-sm font-extrabold text-white transition hover:bg-[var(--red2)] md:flex-none"
         >
-          Book my portfolio
+          Book my portfolio →
         </button>
       </div>
     </main>

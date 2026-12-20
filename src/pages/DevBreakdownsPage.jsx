@@ -113,7 +113,7 @@ export function DevBreakdownsPage() {
   };
 
   return (
-    <main className="pb-20 md:pb-0" aria-label="Dev Breakdowns">
+    <main className="pb-28" aria-label="Dev Breakdowns">
       <div className="mx-auto max-w-[1240px] px-5 pt-6 sm:px-6">
         <Link
           to="/"
@@ -136,7 +136,10 @@ export function DevBreakdownsPage() {
         <div className="relative mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 px-5 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           <div>
             <StatusChip>
-              Founding waitlist open · Issue {activeIssue?.issueNumber || '#001'} out
+              Founding waitlist open ·{' '}
+              {publishedList.length >= 2
+                ? `${publishedList.length} issues readable free (#001 & #002)`
+                : `Issue ${activeIssue?.issueNumber || '#001'} out`}
             </StatusChip>
             <h1 className="font-disp my-5 text-[clamp(2.8rem,7vw,5.4rem)] leading-[0.98] font-extrabold">
               They landed it.
@@ -601,11 +604,13 @@ export function DevBreakdownsPage() {
                         type="button"
                         onClick={() => {
                           setSelectedSlug(item.slug);
+                          setCheckedDays({});
                           scrollTo('d-anatomy');
+                          toast.success(`Loaded ${item.issueNumber} in reader above`);
                         }}
-                        className="cursor-pointer font-bold text-[var(--green)] underline"
+                        className="cursor-pointer rounded-full border border-[rgba(47,212,140,0.45)] bg-[rgba(47,212,140,0.12)] px-3 py-1 font-bold text-[var(--green)] transition hover:bg-[rgba(47,212,140,0.22)]"
                       >
-                        ✓ Published — Read now
+                        ✓ Free Preview — Read now ↑
                       </button>
                     ) : (
                       <span className="text-[var(--amber)]">🔒 Founding library</span>
@@ -809,9 +814,21 @@ export function DevBreakdownsPage() {
                   )}
                 </form>
 
-                <p className="mt-3.5 mb-0 text-center text-[0.84rem] text-[var(--dim)]">
-                  Stored securely in MongoDB. No spam, ever.
-                </p>
+                <div className="mt-4 space-y-2 rounded-lg border border-[var(--line)] bg-black/30 p-3.5 text-[0.82rem] leading-relaxed text-[var(--muted)]">
+                  <div>
+                    <strong className="text-[var(--text)]">Launch timing:</strong> Founding cohort
+                    opens in January or as soon as the first 50 seats fill.
+                  </div>
+                  <div>
+                    <strong className="text-[var(--text)]">What happens next:</strong> Your seat
+                    is recorded right away, and Karan sends a personal confirmation email with early
+                    access before launch — ₹0 charged today.
+                  </div>
+                  <div>
+                    <strong className="text-[var(--text)]">Privacy:</strong> Your email stays only
+                    with Karan. No spam, no sharing, unsubscribe anytime.
+                  </div>
+                </div>
               </div>
             </Reveal>
           </div>
@@ -1011,8 +1028,8 @@ export function DevBreakdownsPage() {
         </div>
       </div>
 
-      {/* MOBILE STICKY CTA */}
-      <div className="fixed right-0 bottom-0 left-0 z-40 flex items-center gap-3 border-t border-[var(--line2)] bg-[rgba(10,9,11,0.94)] px-4 py-3 backdrop-blur-md md:hidden">
+      {/* STICKY BOTTOM CTA (MOBILE + DESKTOP) */}
+      <div className="fixed right-0 bottom-0 left-0 z-40 flex items-center justify-between gap-4 border-t border-[var(--line2)] bg-[rgba(10,9,11,0.94)] px-4 py-3 backdrop-blur-md md:right-auto md:bottom-4 md:left-1/2 md:w-auto md:min-w-[540px] md:-translate-x-1/2 md:rounded-full md:border md:px-5 md:py-2.5 md:shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
         <div className="leading-tight">
           <b className="font-disp block text-[1.1rem]">{inr(devPrice)}/mo</b>
           <span className="font-mono-och text-[0.6rem] tracking-[0.1em] text-[var(--muted)] uppercase">
@@ -1022,9 +1039,9 @@ export function DevBreakdownsPage() {
         <button
           type="button"
           onClick={() => scrollTo('d-join')}
-          className="flex-1 cursor-pointer rounded-full bg-[var(--red)] py-3 text-center font-extrabold text-white"
+          className="flex-1 cursor-pointer rounded-full bg-[var(--red)] px-6 py-3 text-center text-sm font-extrabold text-white transition hover:bg-[var(--red2)] md:flex-none"
         >
-          Reserve founding seat
+          Reserve founding seat →
         </button>
       </div>
     </main>
