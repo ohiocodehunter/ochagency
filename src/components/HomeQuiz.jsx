@@ -45,6 +45,7 @@ export function HomeQuiz() {
 
   const devPrice = settings?.devMonthlyPrice ?? 499;
   const basePrice = portfolioService?.basePrice ?? 7999;
+  const portfolioCurrency = portfolioService?.currencySymbol || '₹';
 
   const choose = (side) => {
     setScore((prev) => ({ ...prev, [side]: prev[side] + 1 }));
@@ -154,7 +155,7 @@ export function HomeQuiz() {
                     to="/portfolio-service"
                     className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-full bg-[var(--red)] px-6 py-3 font-extrabold text-white transition hover:bg-[var(--red2)]"
                   >
-                    Open Portfolio Service — from {inr(basePrice)} →
+                    Open Portfolio Service — from {inr(basePrice, portfolioCurrency)} →
                   </Link>
                   <Link
                     to="/dev-breakdowns"

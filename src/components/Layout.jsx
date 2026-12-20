@@ -12,6 +12,7 @@ export function Layout() {
 
   const devPrice = settings?.devMonthlyPrice ?? 499;
   const basePrice = portfolioService?.basePrice ?? 7999;
+  const portfolioCurrency = portfolioService?.currencySymbol || '₹';
   const isAdmin = location.pathname.startsWith('/admin');
 
   const contactEmail = settings?.contactEmail || 'evercoderbykaran@gmail.com';
@@ -67,7 +68,8 @@ export function Layout() {
           </Link>
 
           <span className="font-mono-och hidden text-[0.72rem] tracking-[0.06em] whitespace-nowrap text-[var(--dim)] lg:block">
-            BREAKDOWNS {inr(devPrice)}/MO &nbsp;·&nbsp; PORTFOLIO FROM {inr(basePrice)}
+            BREAKDOWNS {inr(devPrice)}/MO &nbsp;·&nbsp; PORTFOLIO FROM{' '}
+            {inr(basePrice, portfolioCurrency)}
           </span>
 
           <div className="flex items-center gap-1 sm:gap-1.5">

@@ -11,7 +11,7 @@ import { apiRequest } from '../lib/api';
 import { cn, inr } from '../lib/utils';
 
 export function DevBreakdownsPage() {
-  const { breakdowns, settings } = useSiteData();
+  const { breakdowns, settings, portfolioService } = useSiteData();
 
   const publishedList = useMemo(
     () => breakdowns.filter((b) => b.status === 'published'),
@@ -42,6 +42,8 @@ export function DevBreakdownsPage() {
   const [wError, setWError] = useState('');
 
   const devPrice = settings?.devMonthlyPrice ?? 499;
+  const portfolioBasePrice = portfolioService?.basePrice ?? 7999;
+  const portfolioCurrency = portfolioService?.currencySymbol || '₹';
   const founder = settings?.founderBio || {};
   const actionPlan = activeIssue?.actionPlan || [];
   const doneCount = actionPlan.filter((d) => checkedDays[d.day]).length;
@@ -1015,8 +1017,8 @@ export function DevBreakdownsPage() {
             </h2>
             <p className="m-0 max-w-[36em] text-[var(--muted)]">
               Dev Breakdowns shows the patterns. If you want your own hireable portfolio website
-              built for you — custom, mobile-first, from ₹7,999 — that&apos;s the Portfolio
-              Service.
+              built for you — custom, mobile-first, from{' '}
+              {inr(portfolioBasePrice, portfolioCurrency)} — that&apos;s the Portfolio Service.
             </p>
           </div>
           <Link

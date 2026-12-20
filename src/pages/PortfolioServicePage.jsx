@@ -12,7 +12,9 @@ import { cn, copyText, inr } from '../lib/utils';
 export function PortfolioServicePage() {
   const { portfolioService, projects, settings } = useSiteData();
   const svc = portfolioService || {};
-  const basePrice = Number(svc.basePrice) || 7999;
+  const basePrice = svc.basePrice != null ? Number(svc.basePrice) : 7999;
+  const currency = svc.currencySymbol || '₹';
+  const price = (n) => inr(n, currency);
 
   // Mock preview state
   const [nameInput, setNameInput] = useState('');
@@ -94,7 +96,7 @@ export function PortfolioServicePage() {
     if (linksInput.trim()) lines.push(`My links: ${linksInput.trim()}`);
     lines.push(`Needed live: ${activeTimeline.label}`);
     lines.push(
-      `Estimate shown on site: ${inr(estimate.low)} – ${inr(estimate.high)} (base from ${inr(basePrice)}) — please send a fixed quote.`
+      `Estimate shown on site: ${price(estimate.low)} – ${price(estimate.high)} (base from ${price(basePrice)}) — please send a fixed quote.`
     );
     if (notesInput.trim()) lines.push(`Notes: ${notesInput.trim()}`);
     lines.push('', 'Please reply with scope, price, and timeline. Thanks!');
@@ -262,7 +264,7 @@ export function PortfolioServicePage() {
               </a>
             </div>
             <p className="font-mono-och text-[0.76rem] leading-[1.9] tracking-[0.04em] text-[var(--dim)]">
-              <b className="text-[var(--green)]">From {inr(basePrice)}</b> per site · fixed quote in
+              <b className="text-[var(--green)]">From {price(basePrice)}</b> per site · fixed quote in
               writing before work starts
               <br />
               No fake testimonials · no agency hand-off · you deal with me directly
@@ -710,7 +712,7 @@ export function PortfolioServicePage() {
                   Starting price
                 </div>
                 <div className="font-disp my-3.5 text-[3.4rem] leading-none font-extrabold tracking-[-0.04em]">
-                  {inr(basePrice)}{' '}
+                  {price(basePrice)}{' '}
                   <small className="text-[1.05rem] tracking-normal text-[var(--muted)]">
                     / site
                   </small>
@@ -746,7 +748,7 @@ export function PortfolioServicePage() {
                   <span className="font-serif-i text-[var(--red2)]">See your range.</span>
                 </>
               }
-              lede={`Tap your options — the estimate updates live, anchored at the ${inr(basePrice)} base, and your enquiry message writes itself.`}
+              lede={`Tap your options — the estimate updates live, anchored at the ${price(basePrice)} base, and your enquiry message writes itself.`}
             />
           </Reveal>
 
@@ -886,7 +888,7 @@ export function PortfolioServicePage() {
                         >
                           {sec.label}
                           <span className="font-mono-och ml-1.5 text-[0.72rem] opacity-85">
-                            {sec.price > 0 ? `+${inr(sec.price)}` : 'included'}
+                            {sec.price > 0 ? `+${price(sec.price)}` : 'included'}
                           </span>
                         </motion.button>
                       );
@@ -927,7 +929,7 @@ export function PortfolioServicePage() {
                     {timelineOptions.map((opt, idx) => (
                       <option key={opt.label} value={idx}>
                         {opt.label}
-                        {opt.rushFee > 0 ? ` (+${inr(opt.rushFee)})` : ''}
+                        {opt.rushFee > 0 ? ` (+${price(opt.rushFee)})` : ''}
                       </option>
                     ))}
                   </select>
@@ -980,10 +982,10 @@ export function PortfolioServicePage() {
                   Indicative estimate
                 </span>
                 <div className="font-disp my-3 text-[clamp(2rem,5vw,2.8rem)] leading-[1.05] font-extrabold tracking-[-0.035em]">
-                  {inr(estimate.low)} – {inr(estimate.high)}
+                  {price(estimate.low)} – {price(estimate.high)}
                 </div>
                 <p className="m-0 text-[0.93rem] text-[var(--muted)]">
-                  Anchored at the {inr(basePrice)} base build. Your{' '}
+                  Anchored at the {price(basePrice)} base build. Your{' '}
                   <strong className="text-[var(--text)]">fixed quote</strong> is confirmed in
                   writing from your brief — before any work or payment.
                 </p>
@@ -991,24 +993,24 @@ export function PortfolioServicePage() {
                 <div className="font-mono-och mt-4.5 grid gap-2 border-t border-[var(--line)] pt-4 text-[0.8rem] text-[var(--muted)]">
                   <div className="flex justify-between gap-4">
                     <span>Base build</span>
-                    <b className="text-[var(--text)]">{inr(basePrice)}</b>
+                    <b className="text-[var(--text)]">{price(basePrice)}</b>
                   </div>
                   {selectedExtras.map((ex) => (
                     <div key={ex.value} className="flex justify-between gap-4">
                       <span>{ex.value}</span>
-                      <b className="text-[var(--text)]">+{inr(ex.price)}</b>
+                      <b className="text-[var(--text)]">+{price(ex.price)}</b>
                     </div>
                   ))}
                   {estimate.rush > 0 && (
                     <div className="flex justify-between gap-4">
                       <span>Priority timeline</span>
-                      <b className="text-[var(--text)]">+{inr(estimate.rush)}</b>
+                      <b className="text-[var(--text)]">+{price(estimate.rush)}</b>
                     </div>
                   )}
                   <div className="flex justify-between gap-4 border-t border-[var(--line)] pt-2">
                     <span>Indicative range</span>
                     <b className="text-[var(--text)]">
-                      {inr(estimate.low)} – {inr(estimate.high)}
+                      {price(estimate.low)} – {price(estimate.high)}
                     </b>
                   </div>
                 </div>
@@ -1105,8 +1107,8 @@ export function PortfolioServicePage() {
                     <strong>Booking confirmed for {submittedEnquiry.name}!</strong>
                     <p className="mt-1 mb-0 text-xs text-[#c2f5de]/90">
                       Saved in MongoDB ({submittedEnquiry.email || submittedEnquiry.phone}) ·
-                      Estimate {inr(submittedEnquiry.estimatedLow)} –{' '}
-                      {inr(submittedEnquiry.estimatedHigh)}. Karan will reply with your fixed quote.
+                      Estimate {price(submittedEnquiry.estimatedLow)} –{' '}
+                      {price(submittedEnquiry.estimatedHigh)}. Karan will reply with your fixed quote.
                     </p>
                   </motion.div>
                 )}
@@ -1226,9 +1228,15 @@ export function PortfolioServicePage() {
       {/* STICKY BOTTOM CTA (MOBILE + DESKTOP) */}
       <div className="fixed right-0 bottom-0 left-0 z-40 flex items-center justify-between gap-4 border-t border-[var(--line2)] bg-[rgba(10,9,11,0.94)] px-4 py-3 backdrop-blur-md md:right-auto md:bottom-4 md:left-1/2 md:w-auto md:min-w-[540px] md:-translate-x-1/2 md:rounded-full md:border md:px-5 md:py-2.5 md:shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
         <div className="leading-tight">
-          <b className="font-disp block text-[1.1rem]">From {inr(basePrice)}</b>
+          <b className="font-disp block text-[1.1rem]">
+            {estimate.extrasTotal + estimate.rush > 0
+              ? `${price(estimate.low)} – ${price(estimate.high)}`
+              : `From ${price(basePrice)}`}
+          </b>
           <span className="font-mono-och text-[0.6rem] tracking-[0.1em] text-[var(--muted)] uppercase">
-            Fixed quote first · custom build
+            {estimate.extrasTotal + estimate.rush > 0
+              ? `Base ${price(basePrice)} + ${price(estimate.extrasTotal + estimate.rush)} add-ons`
+              : `Estimate ${price(estimate.low)} – ${price(estimate.high)} · fixed quote first`}
           </span>
         </div>
         <button

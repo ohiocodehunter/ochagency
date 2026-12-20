@@ -42,7 +42,7 @@ export function PortfolioServiceManager({
         method: 'PUT',
         body: JSON.stringify({
           ...form,
-          basePrice: Number(form.basePrice) || 7999,
+          basePrice: form.basePrice != null ? Number(form.basePrice) : 7999,
         }),
       });
       toast.success('Portfolio Service settings saved to MongoDB');
@@ -160,7 +160,7 @@ export function PortfolioServiceManager({
         </div>
 
         {/* Hero & Pricing */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
           <div>
             <label className={labelCls}>Status Chip Text</label>
             <input
@@ -170,7 +170,15 @@ export function PortfolioServiceManager({
             />
           </div>
           <div>
-            <label className={labelCls}>Base Price (INR)</label>
+            <label className={labelCls}>Currency Symbol</label>
+            <input
+              className={inputCls}
+              value={form.currencySymbol || '₹'}
+              onChange={(e) => setForm({ ...form, currencySymbol: e.target.value })}
+            />
+          </div>
+          <div>
+            <label className={labelCls}>Base Price</label>
             <input
               type="number"
               className={inputCls}

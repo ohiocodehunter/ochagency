@@ -5,9 +5,9 @@ export function cn(...inputs) {
   return twMerge(clsx(inputs));
 }
 
-export function inr(n) {
+export function inr(n, symbol = '₹') {
   const num = Number(n) || 0;
-  return '₹' + num.toLocaleString('en-IN');
+  return symbol + num.toLocaleString('en-IN');
 }
 
 export async function copyText(text) {

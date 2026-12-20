@@ -14,6 +14,7 @@ export function HomePage() {
 
   const devPrice = settings?.devMonthlyPrice ?? 499;
   const basePrice = portfolioService?.basePrice ?? 7999;
+  const portfolioCurrency = portfolioService?.currencySymbol || '₹';
   const proofCells = settings?.proofCells || [];
 
   return (
@@ -154,7 +155,9 @@ export function HomePage() {
                 </div>
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <b className="font-disp text-[2rem] tracking-[-0.03em]">{inr(basePrice)}</b>
+                    <b className="font-disp text-[2rem] tracking-[-0.03em]">
+                      {inr(basePrice, portfolioCurrency)}
+                    </b>
                     <span className="font-mono-och block text-[0.66rem] tracking-[0.12em] text-[var(--muted)] uppercase">
                       starting / site · fixed quote first
                     </span>
@@ -419,7 +422,7 @@ export function HomePage() {
               to="/portfolio-service"
               className="inline-flex min-h-[54px] items-center justify-center rounded-full border border-[var(--line2)] px-6.5 py-3.5 font-extrabold text-[var(--text)] no-underline transition hover:bg-white/6"
             >
-              Portfolio Service — from {inr(basePrice)} →
+              Portfolio Service — from {inr(basePrice, portfolioCurrency)} →
             </Link>
           </div>
         </div>
