@@ -1,6 +1,6 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Mail, MessageCircle, Linkedin, Github } from 'lucide-react';
+import { Mail, MessageCircle, Linkedin, Github, ShieldCheck } from 'lucide-react';
 import { Toaster } from 'sonner';
 import { useSiteData } from '../context/DataContext';
 import { CursorGlow } from './MotionPrimitives';
@@ -13,7 +13,8 @@ export function Layout() {
   const devPrice = settings?.devMonthlyPrice ?? 499;
   const basePrice = portfolioService?.basePrice ?? 7999;
   const portfolioCurrency = portfolioService?.currencySymbol || '₹';
-  const isAdmin = location.pathname.startsWith('/admin');
+  const isAdmin =
+    location.pathname.startsWith('/admin') || location.pathname.startsWith('/sub-admin');
 
   const contactEmail = settings?.contactEmail || 'evercoderbykaran@gmail.com';
   const linkedinUrl = settings?.linkedinUrl || 'https://www.linkedin.com/in/ohiocodehunter';
@@ -162,6 +163,13 @@ export function Layout() {
               >
                 <Github className="h-3.5 w-3.5" /> GitHub
               </a>
+              <Link
+                to="/admin"
+                rel="nofollow"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line2)] bg-white/[0.03] px-3 py-1 text-xs font-bold text-[var(--muted)] no-underline transition hover:border-[var(--red2)] hover:text-white"
+              >
+                <ShieldCheck className="h-3.5 w-3.5 text-[var(--red2)]" /> Admin
+              </Link>
             </span>
             <span>Built in public. No hype, no guarantees.</span>
           </div>
