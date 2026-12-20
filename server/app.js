@@ -9,10 +9,14 @@ import { PortfolioProject } from './models/PortfolioProject.js';
 import { SiteSettings } from './models/SiteSettings.js';
 import { WaitlistEntry } from './models/WaitlistEntry.js';
 import { PortfolioEnquiry } from './models/PortfolioEnquiry.js';
+import { SubAdminConfig } from './models/SubAdminConfig.js';
 import {
   getAdminCredentials,
   getJwtSecret,
+  getSubAdminConfig,
   requireAdmin,
+  requirePermission,
+  requireSuperAdmin,
 } from './middleware/auth.js';
 import {
   checkLoginRateLimit,
@@ -60,7 +64,7 @@ app.get('/api/ping', (_req, res) => {
   res.json({ ok: true, service: 'karan-och-api' });
 });
 
-// Auth routes (verify admin credentials with brute-force rate limiting)
+// Auth routes (verify Super Admin or Sub-Admin credentials with rate limiting)
 app.post('/api/auth/login', async (req, res) => {
   try {
     const limit = await checkLoginRateLimit(req);
@@ -73,12 +77,35 @@ app.post('/api/auth/login', async (req, res) => {
     }
 
     const { email = '', password = '' } = req.body || {};
+    const cleanEmail = String(email).trim().toLowerCase();
+    const rawPassword = String(password);
     const admin = getAdminCredentials();
 
-    if (
-      String(email).trim().toLowerCase() !== admin.email.toLowerCase() ||
-      String(password) !== admin.password
-    ) {
+    const isSuperAdmin =
+      cleanEmail === admin.email.toLowerCase() &&
+      rawPassword === admin.password;
+
+    let matchedRole = isSuperAdmin ? 'superadmin' : null;
+    let resolvedEmail = admin.email;
+
+    if (!matchedRole && admin.subAdminPassword && rawPassword === admin.subAdminPassword) {
+      const subConfig = await getSubAdminConfig();
+      if (!subConfig.enabled) {
+        return res.status(403).json({
+          error: 'Sub-admin access is currently disabled by the Super Admin.',
+        });
+      }
+
+      const requiredSubEmail = (subConfig.allowedEmail || admin.subAdminEmail || '').trim().toLowerCase();
+      if (requiredSubEmail && cleanEmail !== requiredSubEmail) {
+        matchedRole = null;
+      } else {
+        matchedRole = 'subadmin';
+        resolvedEmail = cleanEmail || requiredSubEmail || 'sub-admin';
+      }
+    }
+
+    if (!matchedRole) {
       const state = await recordFailedLogin(req);
       if (state.blocked) {
         res.set('Retry-After', String(state.retryAfterSeconds));
@@ -88,14 +115,14 @@ app.post('/api/auth/login', async (req, res) => {
         });
       }
       return res.status(401).json({
-        error: `Invalid admin email or password. ${state.remaining} attempt${state.remaining === 1 ? '' : 's'} left.`,
+        error: `Invalid login credentials. ${state.remaining} attempt${state.remaining === 1 ? '' : 's'} left.`,
       });
     }
 
     await clearLoginRateLimit(req);
 
     const token = jwt.sign(
-      { email: admin.email, role: 'admin' },
+      { email: resolvedEmail, role: matchedRole },
       getJwtSecret(),
       { expiresIn: '7d' }
     );
@@ -103,7 +130,7 @@ app.post('/api/auth/login', async (req, res) => {
     res.json({
       ok: true,
       token,
-      admin: { email: admin.email },
+      admin: { email: resolvedEmail, role: matchedRole },
     });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -111,7 +138,7 @@ app.post('/api/auth/login', async (req, res) => {
 });
 
 app.get('/api/auth/me', requireAdmin, (req, res) => {
-  res.json({ ok: true, admin: { email: req.admin.email } });
+  res.json({ ok: true, admin: { email: req.admin.email, role: req.admin.role } });
 });
 
 app.use(withDB);
@@ -259,19 +286,57 @@ app.post('/api/enquiries', async (req, res) => {
 });
 
 // ---------------- ADMIN ROUTES ----------------
-app.get('/api/admin/overview', requireAdmin, async (_req, res) => {
+const ALL_PERMISSIONS = {
+  manageBreakdowns: true,
+  managePortfolioService: true,
+  manageProjects: true,
+  viewLeads: true,
+  manageLeads: true,
+  manageSettings: true,
+};
+
+app.get('/api/admin/overview', requireAdmin, async (req, res) => {
   try {
-    const [breakdowns, portfolioService, projects, settings, waitlist, enquiries] =
-      await Promise.all([
-        Breakdown.find({}).sort({ isFeatured: -1, order: 1, createdAt: -1 }),
-        PortfolioService.findOne({ key: 'default' }),
-        PortfolioProject.find({}).sort({ order: 1, createdAt: 1 }),
-        SiteSettings.findOne({ key: 'default' }),
-        WaitlistEntry.find({}).sort({ createdAt: -1 }),
-        PortfolioEnquiry.find({}).sort({ createdAt: -1 }),
-      ]);
+    const isSuper = req.admin.role === 'superadmin';
+    const permissions = isSuper
+      ? ALL_PERMISSIONS
+      : req.subAdminConfig?.permissions || {};
+
+    const [
+      breakdowns,
+      portfolioService,
+      projects,
+      settings,
+      waitlist,
+      enquiries,
+      subAdminConfig,
+    ] = await Promise.all([
+      permissions.manageBreakdowns
+        ? Breakdown.find({}).sort({ isFeatured: -1, order: 1, createdAt: -1 })
+        : Promise.resolve([]),
+      permissions.managePortfolioService
+        ? PortfolioService.findOne({ key: 'default' })
+        : Promise.resolve(null),
+      permissions.manageProjects
+        ? PortfolioProject.find({}).sort({ order: 1, createdAt: 1 })
+        : Promise.resolve([]),
+      permissions.manageSettings
+        ? SiteSettings.findOne({ key: 'default' })
+        : Promise.resolve(null),
+      permissions.viewLeads
+        ? WaitlistEntry.find({}).sort({ createdAt: -1 })
+        : Promise.resolve([]),
+      permissions.viewLeads
+        ? PortfolioEnquiry.find({}).sort({ createdAt: -1 })
+        : Promise.resolve([]),
+      isSuper ? getSubAdminConfig() : Promise.resolve(null),
+    ]);
 
     res.json({
+      role: req.admin.role,
+      email: req.admin.email,
+      permissions,
+      subAdminConfig,
       breakdowns,
       portfolioService,
       projects,
@@ -284,6 +349,42 @@ app.get('/api/admin/overview', requireAdmin, async (_req, res) => {
   }
 });
 
+// Super Admin: manage Sub-Admin access & permissions
+app.get('/api/admin/sub-admin', requireAdmin, requireSuperAdmin, async (_req, res) => {
+  try {
+    const config = await getSubAdminConfig();
+    res.json(config);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.put('/api/admin/sub-admin', requireAdmin, requireSuperAdmin, async (req, res) => {
+  try {
+    const { enabled = true, allowedEmail = '', permissions = {} } = req.body || {};
+    const updated = await SubAdminConfig.findOneAndUpdate(
+      { key: 'default' },
+      {
+        key: 'default',
+        enabled: Boolean(enabled),
+        allowedEmail: String(allowedEmail).trim().toLowerCase(),
+        permissions: {
+          manageBreakdowns: Boolean(permissions.manageBreakdowns),
+          managePortfolioService: Boolean(permissions.managePortfolioService),
+          manageProjects: Boolean(permissions.manageProjects),
+          viewLeads: Boolean(permissions.viewLeads || permissions.manageLeads),
+          manageLeads: Boolean(permissions.manageLeads),
+          manageSettings: Boolean(permissions.manageSettings),
+        },
+      },
+      { new: true, upsert: true, runValidators: true }
+    );
+    res.json(updated);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
 // Breakdowns CRUD
 function slugify(text) {
   return String(text)
@@ -293,7 +394,7 @@ function slugify(text) {
     .slice(0, 80);
 }
 
-app.post('/api/admin/breakdowns', requireAdmin, async (req, res) => {
+app.post('/api/admin/breakdowns', requireAdmin, requirePermission('manageBreakdowns'), async (req, res) => {
   try {
     const data = { ...req.body };
     if (!data.slug) {
@@ -309,7 +410,7 @@ app.post('/api/admin/breakdowns', requireAdmin, async (req, res) => {
   }
 });
 
-app.put('/api/admin/breakdowns/:id', requireAdmin, async (req, res) => {
+app.put('/api/admin/breakdowns/:id', requireAdmin, requirePermission('manageBreakdowns'), async (req, res) => {
   try {
     const data = { ...req.body };
     if (data.isFeatured) {
@@ -326,7 +427,7 @@ app.put('/api/admin/breakdowns/:id', requireAdmin, async (req, res) => {
   }
 });
 
-app.patch('/api/admin/breakdowns/:id/feature', requireAdmin, async (req, res) => {
+app.patch('/api/admin/breakdowns/:id/feature', requireAdmin, requirePermission('manageBreakdowns'), async (req, res) => {
   try {
     await Breakdown.updateMany({}, { $set: { isFeatured: false } });
     const updated = await Breakdown.findByIdAndUpdate(
@@ -341,7 +442,7 @@ app.patch('/api/admin/breakdowns/:id/feature', requireAdmin, async (req, res) =>
   }
 });
 
-app.delete('/api/admin/breakdowns/:id', requireAdmin, async (req, res) => {
+app.delete('/api/admin/breakdowns/:id', requireAdmin, requirePermission('manageBreakdowns'), async (req, res) => {
   try {
     const deleted = await Breakdown.findByIdAndDelete(req.params.id);
     if (!deleted) return res.status(404).json({ error: 'Breakdown not found' });
@@ -352,7 +453,7 @@ app.delete('/api/admin/breakdowns/:id', requireAdmin, async (req, res) => {
 });
 
 // Portfolio Service Config
-app.put('/api/admin/portfolio-service', requireAdmin, async (req, res) => {
+app.put('/api/admin/portfolio-service', requireAdmin, requirePermission('managePortfolioService'), async (req, res) => {
   try {
     const payload = { ...req.body, key: 'default' };
     delete payload._id;
@@ -368,7 +469,7 @@ app.put('/api/admin/portfolio-service', requireAdmin, async (req, res) => {
 });
 
 // Portfolio Projects CRUD
-app.post('/api/admin/projects', requireAdmin, async (req, res) => {
+app.post('/api/admin/projects', requireAdmin, requirePermission('manageProjects'), async (req, res) => {
   try {
     const created = await PortfolioProject.create(req.body);
     res.status(201).json(created);
@@ -377,7 +478,7 @@ app.post('/api/admin/projects', requireAdmin, async (req, res) => {
   }
 });
 
-app.put('/api/admin/projects/:id', requireAdmin, async (req, res) => {
+app.put('/api/admin/projects/:id', requireAdmin, requirePermission('manageProjects'), async (req, res) => {
   try {
     const updated = await PortfolioProject.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
@@ -390,7 +491,7 @@ app.put('/api/admin/projects/:id', requireAdmin, async (req, res) => {
   }
 });
 
-app.delete('/api/admin/projects/:id', requireAdmin, async (req, res) => {
+app.delete('/api/admin/projects/:id', requireAdmin, requirePermission('manageProjects'), async (req, res) => {
   try {
     const deleted = await PortfolioProject.findByIdAndDelete(req.params.id);
     if (!deleted) return res.status(404).json({ error: 'Project not found' });
@@ -401,7 +502,7 @@ app.delete('/api/admin/projects/:id', requireAdmin, async (req, res) => {
 });
 
 // Site Settings
-app.put('/api/admin/settings', requireAdmin, async (req, res) => {
+app.put('/api/admin/settings', requireAdmin, requirePermission('manageSettings'), async (req, res) => {
   try {
     const payload = { ...req.body, key: 'default' };
     delete payload._id;
@@ -417,7 +518,7 @@ app.put('/api/admin/settings', requireAdmin, async (req, res) => {
 });
 
 // Waitlist Management
-app.patch('/api/admin/waitlist/:id', requireAdmin, async (req, res) => {
+app.patch('/api/admin/waitlist/:id', requireAdmin, requirePermission('manageLeads'), async (req, res) => {
   try {
     const updated = await WaitlistEntry.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
@@ -429,7 +530,7 @@ app.patch('/api/admin/waitlist/:id', requireAdmin, async (req, res) => {
   }
 });
 
-app.delete('/api/admin/waitlist/:id', requireAdmin, async (req, res) => {
+app.delete('/api/admin/waitlist/:id', requireAdmin, requirePermission('manageLeads'), async (req, res) => {
   try {
     await WaitlistEntry.findByIdAndDelete(req.params.id);
     res.json({ ok: true, id: req.params.id });
@@ -439,7 +540,7 @@ app.delete('/api/admin/waitlist/:id', requireAdmin, async (req, res) => {
 });
 
 // Portfolio Enquiries Management
-app.patch('/api/admin/enquiries/:id', requireAdmin, async (req, res) => {
+app.patch('/api/admin/enquiries/:id', requireAdmin, requirePermission('manageLeads'), async (req, res) => {
   try {
     const updated = await PortfolioEnquiry.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
@@ -451,7 +552,7 @@ app.patch('/api/admin/enquiries/:id', requireAdmin, async (req, res) => {
   }
 });
 
-app.delete('/api/admin/enquiries/:id', requireAdmin, async (req, res) => {
+app.delete('/api/admin/enquiries/:id', requireAdmin, requirePermission('manageLeads'), async (req, res) => {
   try {
     await PortfolioEnquiry.findByIdAndDelete(req.params.id);
     res.json({ ok: true, id: req.params.id });
@@ -460,8 +561,8 @@ app.delete('/api/admin/enquiries/:id', requireAdmin, async (req, res) => {
   }
 });
 
-// Reset / Reseed defaults
-app.post('/api/admin/reseed', requireAdmin, async (_req, res) => {
+// Reset / Reseed defaults (Super Admin only)
+app.post('/api/admin/reseed', requireAdmin, requireSuperAdmin, async (_req, res) => {
   try {
     await ensureSeeded({ force: true });
     res.json({ ok: true, message: 'Database reseeded with default content.' });

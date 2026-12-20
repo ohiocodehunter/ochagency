@@ -8,7 +8,13 @@ const inputCls =
 const labelCls =
   'font-mono-och mb-1 block text-[0.68rem] font-bold tracking-[0.12em] text-[var(--dim)] uppercase';
 
-export function PortfolioServiceManager({ portfolioService, projects, onUpdated }) {
+export function PortfolioServiceManager({
+  portfolioService,
+  projects = [],
+  canManageService = true,
+  canManageProjects = true,
+  onUpdated,
+}) {
   const [form, setForm] = useState(() => structuredClone(portfolioService || {}));
   const [saving, setSaving] = useState(false);
 
@@ -132,6 +138,7 @@ export function PortfolioServiceManager({ portfolioService, projects, onUpdated 
 
   return (
     <div className="space-y-8">
+      {canManageService && (
       <form
         onSubmit={handleSaveService}
         className="space-y-6 rounded-xl border border-[var(--line2)] bg-[var(--panel)] p-6"
@@ -417,8 +424,10 @@ export function PortfolioServiceManager({ portfolioService, projects, onUpdated 
           </div>
         </div>
       </form>
+      )}
 
       {/* FEATURED PROJECTS CRUD */}
+      {canManageProjects && (
       <div className="rounded-xl border border-[var(--line2)] bg-[var(--panel)] p-6">
         <p className="eyebrow">Featured Proof Projects</p>
         <h3 className="font-disp mt-1 mb-4 text-xl font-bold">
@@ -504,6 +513,7 @@ export function PortfolioServiceManager({ portfolioService, projects, onUpdated 
           </button>
         </form>
       </div>
+      )}
     </div>
   );
 }

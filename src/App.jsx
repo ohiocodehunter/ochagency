@@ -25,8 +25,10 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/dev-breakdowns" element={<DevBreakdownsPage />} />
             <Route path="/portfolio-service" element={<PortfolioServicePage />} />
-            <Route path="/admin" element={<AdminPage />} />
-            <Route path="/admin/:tab" element={<AdminPage />} />
+            <Route path="/admin" element={<AdminPage defaultMode="superadmin" />} />
+            <Route path="/admin/:tab" element={<AdminPage defaultMode="superadmin" />} />
+            <Route path="/sub-admin" element={<AdminPage defaultMode="subadmin" />} />
+            <Route path="/sub-admin/:tab" element={<AdminPage defaultMode="subadmin" />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>

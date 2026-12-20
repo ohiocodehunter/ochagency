@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import { apiRequest } from '../../lib/api';
 import { copyText, inr } from '../../lib/utils';
 
-export function LeadsManager({ waitlist = [], enquiries = [], onUpdated }) {
+export function LeadsManager({ waitlist = [], enquiries = [], canManageLeads = true, onUpdated }) {
   const [selectedEnquiry, setSelectedEnquiry] = useState(null);
 
   const updateWaitlistStatus = async (id, status) => {
@@ -102,17 +102,23 @@ export function LeadsManager({ waitlist = [], enquiries = [], onUpdated }) {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <select
-                    value={enq.status}
-                    onChange={(e) => updateEnquiryStatus(enq._id, e.target.value)}
-                    className="rounded-lg border border-[var(--line2)] bg-[#0b0a0f] px-3 py-1.5 text-xs font-bold text-[var(--text)]"
-                  >
-                    <option value="new">New</option>
-                    <option value="quoted">Quoted</option>
-                    <option value="in_progress">In Progress</option>
-                    <option value="completed">Completed</option>
-                    <option value="archived">Archived</option>
-                  </select>
+                  {canManageLeads ? (
+                    <select
+                      value={enq.status}
+                      onChange={(e) => updateEnquiryStatus(enq._id, e.target.value)}
+                      className="rounded-lg border border-[var(--line2)] bg-[#0b0a0f] px-3 py-1.5 text-xs font-bold text-[var(--text)]"
+                    >
+                      <option value="new">New</option>
+                      <option value="quoted">Quoted</option>
+                      <option value="in_progress">In Progress</option>
+                      <option value="completed">Completed</option>
+                      <option value="archived">Archived</option>
+                    </select>
+                  ) : (
+                    <span className="font-mono-och rounded bg-white/8 px-2.5 py-1 text-[0.68rem] uppercase text-[var(--muted)]">
+                      {enq.status}
+                    </span>
+                  )}
                   <button
                     type="button"
                     onClick={() => setSelectedEnquiry(enq)}
@@ -120,13 +126,15 @@ export function LeadsManager({ waitlist = [], enquiries = [], onUpdated }) {
                   >
                     <Eye className="h-3.5 w-3.5" /> View Brief
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => deleteEnquiry(enq._id)}
-                    className="cursor-pointer rounded-full border border-[rgba(255,70,94,0.3)] p-2 text-[var(--red2)] hover:bg-[var(--red-soft)]"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
+                  {canManageLeads && (
+                    <button
+                      type="button"
+                      onClick={() => deleteEnquiry(enq._id)}
+                      className="cursor-pointer rounded-full border border-[rgba(255,70,94,0.3)] p-2 text-[var(--red2)] hover:bg-[var(--red-soft)]"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  )}
                 </div>
               </div>
             ))}
@@ -167,16 +175,22 @@ export function LeadsManager({ waitlist = [], enquiries = [], onUpdated }) {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <select
-                    value={entry.status}
-                    onChange={(e) => updateWaitlistStatus(entry._id, e.target.value)}
-                    className="rounded-lg border border-[var(--line2)] bg-[#0b0a0f] px-3 py-1.5 text-xs font-bold text-[var(--text)]"
-                  >
-                    <option value="pending">Pending</option>
-                    <option value="invited">Invited</option>
-                    <option value="active">Active Member</option>
-                    <option value="archived">Archived</option>
-                  </select>
+                  {canManageLeads ? (
+                    <select
+                      value={entry.status}
+                      onChange={(e) => updateWaitlistStatus(entry._id, e.target.value)}
+                      className="rounded-lg border border-[var(--line2)] bg-[#0b0a0f] px-3 py-1.5 text-xs font-bold text-[var(--text)]"
+                    >
+                      <option value="pending">Pending</option>
+                      <option value="invited">Invited</option>
+                      <option value="active">Active Member</option>
+                      <option value="archived">Archived</option>
+                    </select>
+                  ) : (
+                    <span className="font-mono-och rounded bg-white/8 px-2.5 py-1 text-[0.68rem] uppercase text-[var(--muted)]">
+                      {entry.status}
+                    </span>
+                  )}
                   <button
                     type="button"
                     onClick={async () => {
@@ -188,13 +202,15 @@ export function LeadsManager({ waitlist = [], enquiries = [], onUpdated }) {
                   >
                     <Copy className="h-3.5 w-3.5" />
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => deleteWaitlist(entry._id)}
-                    className="cursor-pointer rounded-full border border-[rgba(255,70,94,0.3)] p-2 text-[var(--red2)] hover:bg-[var(--red-soft)]"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
+                  {canManageLeads && (
+                    <button
+                      type="button"
+                      onClick={() => deleteWaitlist(entry._id)}
+                      className="cursor-pointer rounded-full border border-[rgba(255,70,94,0.3)] p-2 text-[var(--red2)] hover:bg-[var(--red-soft)]"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  )}
                 </div>
               </div>
             ))}
